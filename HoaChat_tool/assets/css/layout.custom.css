@@ -1,0 +1,480 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+body {
+    background: var(--white-green);
+    backdrop-filter: blur(5px);
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.montserrat-text-normal {
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-style: normal;
+}
+
+.notification.status-false {
+    opacity: 0.5; /* Áp dụng hiệu ứng mờ cho các thông báo có status là false */
+}
+
+.nav-tabs {
+    display: flex;
+    flex-wrap: nowrap; /* Không cho phép tab bị gãy dòng */
+    white-space: nowrap; /* Đảm bảo tất cả các tab nằm trên một dòng */
+    -webkit-overflow-scrolling: touch; /* Cho phép cuộn mượt mà trên các thiết bị di động */
+    scrollbar-color: inherit;
+    scrollbar-width: inherit; /* Đặt độ rộng thanh cuộn nhỏ hơn trên Firefox */
+}
+
+.offcanvas-header-navs {
+    height: auto !important; /* Đặt chiều cao tự động để không gây ra cuộn dọc */
+}
+
+.nav-item {
+    flex: 0 0 auto; /* Mỗi tab có kích thước cố định và không co giãn */
+    text-align: center; /* Canh giữa văn bản của tab */
+}
+
+.nav-link {
+    white-space: nowrap; /* Tránh việc văn bản trong tab bị gãy dòng */
+}
+
+.nav-tabs::-webkit-scrollbar {
+    height: 8px; /* Chiều cao thanh cuộn ngang */
+}
+
+.nav-tabs::-webkit-scrollbar-thumb {
+    background-color: #888; /* Màu của thanh cuộn */
+    border-radius: 10px; /* Bo tròn góc */
+}
+
+    .nav-tabs::-webkit-scrollbar-thumb:hover {
+        background-color: #555; /* Màu thanh cuộn khi hover */
+    }
+
+.nav-tabs::-webkit-scrollbar-track {
+    background: #eee; /* Nền thanh cuộn */
+}
+
+.offcanvas.offcanvas-right {
+    right: -521px;
+}
+
+.menu-text {
+    color: #000 !important;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+}
+
+.menu-section .menu-text {
+    font-weight: 600 !important;
+    color: var(--green-light) !important;
+}
+
+#kt_content {
+    padding-top: 10%
+}
+
+#kt_wrapper {
+    padding-top: 0 !important
+}
+
+#kt_aside {
+    border-radius: 10px 30px 30px 10px;
+    transition: border-radius .3s;
+    box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.2);
+    background: var(--white-matcha);
+}
+
+#kt_header_mobile {
+    width: 100%;
+    border-radius: 10px;
+    transition: border-radius .3s;
+    border: 3px solid rgba(255, 255, 255, 1);
+    box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+#kt_header {
+    margin: 0 40px 0 20px;
+    background: var(--white-matcha);
+    border-radius: 20px;
+    transition: border-radius .3s;
+    box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.2) !important;
+}
+
+#kt_brand {
+    background: var(--white-matcha);
+}
+
+@media (max-width: 991.98px) {
+    #kt_header {
+        backdrop-filter: none !important;
+    }
+    body {
+        backdrop-filter: none !important;
+    }
+}
+
+.menu-link:hover {
+    background: var(--green-supper-light) !important;
+}
+
+    .menu-link:hover .menu-icon.svg-icon svg g [fill], .menu-arrow {
+        /*fill: var(--matcha) !important;
+        color: var(--matcha) !important;*/
+        fill: var(--accent) !important;
+        color: var(--accent) !important;
+    }
+
+.menu-item-open .menu-toggle, .menu-icon.svg-icon svg g [fill] {
+    background: var(--green-supper-light) !important;
+    /*fill: var(--matcha) !important;*/
+    fill: var(--accent) !important;
+}
+
+.menu-item-active .menu-link {
+    background: var(--green-supper-light) !important;
+}
+
+.layout-color{
+    display: flex;
+    align-items: center;
+}
+
+/* Nút switch đổi màu */
+.toggle-switch {
+    position: relative;
+    width: 70px;
+    height: 32px;
+}
+
+.theme-switch-label {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: var(--dark);
+    border-radius: 16px;
+    cursor: pointer;
+}
+
+.theme-switch-input {
+    position: absolute;
+    display: none;
+}
+
+.slider {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    transition: 0.3s;
+}
+
+input:checked ~ .slider {
+    background-color: var(--light);
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    box-shadow: inset 8px -2px 0px 0px var(--light);
+    background-color: var(--dark);
+    transition: 0.3s;
+}
+
+input:checked ~ .slider::before {
+    transform: translateX(38px);
+    /*background-color: var(--matcha);*/
+    background-color: var(--accent);
+    box-shadow: none;
+}
+
+/*:root {
+    --matcha-text: #495531;
+    --matcha: #728156;
+    --matcha-light: #88976C;
+    --matcha-super-light: #98A77C;
+    --green-light: #B6C99B;
+    --green-supper-light: #CFE1B9;
+    --white-green: #E8F4DC;
+    --white-matcha: #F7FBF2;
+}*/
+
+/* Mặc định: Giao diện tối */
+:root {
+    --background: #1e1e1e;
+    --background-secondary: #2c2c2c;
+    --text: #f5f5f5;
+    --accent: #728156;
+    --accent-light: #88976C;
+    --accent-super-light: #98A77C;
+    --text-ktdatable-header: #98A77C;
+    --border: #3a3a3a;
+    --modal-header-bg: #2c2c2c; /* màu tối riêng cho header modal */
+    --modal-header-text: #f5f5f5;
+}
+
+/* Giao diện sáng khi body có class dark-mode */
+body.dark-mode {
+    --background-matcha-light: #E8F4DC;
+    --background: white;
+    --background-secondary: #F7FBF2;
+    --text: #000000;
+    --accent: #728156;
+    --accent-light: #88976C;
+    --accent-super-light: #CFE1B9;
+    --text-ktdatable-header: #000000;
+    --border: rgba(0, 0, 0, 0.2);
+    --modal-header-bg: linear-gradient( 180deg, var(--accent) 1%, var(--accent-light) 55%, var(--accent-super-light) 100% );
+    --modal-header-text: #000000;
+}
+
+/* Cập nhật các nơi dùng màu */
+body {
+    background: var(--background);
+    backdrop-filter: blur(5px);
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    font-family: "Montserrat", sans-serif;
+}
+
+
+#kt_aside,
+#kt_header_mobile,
+#kt_header,
+#kt_brand {
+    background: var(--background-secondary);
+    box-shadow: 5px 5px 20px var(--border);
+}
+
+.menu-text {
+    color: var(--text) !important;
+}
+
+.menu-section .menu-text {
+    color: var(--accent-light) !important;
+}
+
+.menu-link:hover {
+    background: var(--accent-super-light) !important;
+}
+
+/* Áp dụng biến màu cho thẻ card */
+.card-custom {
+    background-color: var(--background) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border) !important;
+}
+
+/* Header của card */
+.card-header {
+    background-color: var(--background-secondary) !important;
+    color: var(--text) !important;
+    border-bottom: 1px solid var(--border) !important;
+}
+
+/* Tiêu đề trong card */
+.col-form-label,
+.card-title,
+.card-title h3,
+.card-title h5 {
+    color: var(--text) !important;
+}
+
+.tab-content label {
+    color: var(--text);
+}
+/* Sticky header trong danh sách */
+.sticky-top {
+    background-color: var(--background-secondary) !important;
+    color: var(--text) !important;
+}
+
+/* Button link hoặc primary (nếu cần chỉnh tone cho matcha) */
+.btn-light-primary {
+    background-color: var(--accent-super-light) !important;
+    color: var(--text) !important;
+    border-color: var(--accent) !important;
+}
+
+    .btn-light-primary:hover {
+        background-color: var(--accent-light) !important;
+        color: var(--text) !important;
+        border-color: var(--accent) !important;
+    }
+
+/* Scrollable content area */
+.scrollable-area {
+    overflow-y: auto;
+    height: calc(100% - 64px);
+    padding: 1rem;
+}
+
+/* Calendar layout */
+#kt_calendar,
+#kt_calendar_external_events {
+    color: var(--text);
+}
+
+svg text tspan, svg text title {
+    fill: var(--text) !important; /* Thay đổi màu chữ trong tspan */
+}
+
+.apexcharts-legend-text {
+    color: var(--text) !important;
+}
+
+.datatable-dark {
+    background-color: var(--background) !important;
+    color: var(--text) !important;
+}
+
+    .datatable-dark .datatable-head {
+        background-color: var(--background-secondary) !important;
+    }
+
+    .datatable-dark .datatable-cell {
+        background-color: var(--background) !important;
+        color: var(--text) !important;
+        border-color: var(--border) !important;
+    }
+
+    /* Hover row effect */
+    .datatable-dark .datatable-row:hover {
+        background-color: var(--background-secondary) !important;
+    }
+
+    /* Nếu dùng thẻ <th> trong .datatable-head */
+    .datatable-dark .datatable-head th span {
+        font-size: 1.1rem;
+        color: var(--text-ktdatable-header) !important;
+    }
+
+.datatable.datatable-default > .datatable-table {
+    background-color: var(--background) !important;
+}
+
+
+.form-dark label {
+    color: var(--text) !important;
+}
+
+.datatable-row.status-gradient {
+    position: relative;
+}
+
+    .datatable-row.status-gradient::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to right, #f7dcdc, #fff);
+        z-index: 0;
+    }
+
+    .datatable-row.status-gradient .datatable-cell {
+        position: relative;
+        z-index: 1;
+        background-color: transparent !important;
+    }
+
+    /* Làm cho text chuyển sang màu tối hơn để nổi bật trên nền sáng */
+    .datatable-dark .datatable-row.status-gradient .datatable-cell span {
+    color: #1a1a1a !important;
+}
+
+.datatable-dark .datatable-body td span {
+    font-size: 1.0rem;
+    color: var(--text) !important;
+}
+
+body:not(.dark-mode) .apexcharts-tooltip {
+    background-color: var(--background-secondary) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border);
+    box-shadow: 0px 0px 5px rgba(255, 255, 255, 0.1);
+}
+
+body:not(.dark-mode) .apexcharts-tooltip-title {
+    color: black !important;
+    background-color: green !important;
+    border-bottom: 1px solid var(--border);
+}
+
+body:not(.dark-mode) .apexcharts-tooltip-text-label,
+body:not(.dark-mode) .apexcharts-tooltip-text-value {
+    color: var(--text) !important;
+}
+
+/* Toàn bộ modal */
+.modal-content {
+    background-color: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Header modal */
+.modal-header,
+.detail-header {
+    background: var(--modal-header-bg) !important;
+    color: var(--modal-header-text);
+    backdrop-filter: blur(20px);
+    border-radius: 20px 20px 0 0 !important;
+    border-bottom: 1px solid var(--border);
+    min-height: 100px;
+}
+
+/* Body modal */
+/*.modal-body {
+    background-color: var(--background-secondary);
+    color: var(--text);
+    padding: 1.5rem;
+}*/
+
+/* Footer modal */
+.modal-footer {
+    background-color: var(--background-secondary);
+    border-top: 1px solid var(--border);
+}
+
+    /* Buttons inside modal */
+    .modal-footer .btn,
+    .modal-body .btn {
+        background-color: var(--accent);
+        color: var(--text);
+        border: none;
+    }
+
+        .modal-footer .btn:hover,
+        .modal-body .btn:hover {
+            background-color: var(--accent-light);
+            color: var(--text);
+        }
+
+.modal-content label {
+    color: var(--text);
+}
+
+.modal-title {
+    color: var(--text) !important;
+}
+
+

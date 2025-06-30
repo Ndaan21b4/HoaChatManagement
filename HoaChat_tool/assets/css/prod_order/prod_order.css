@@ -1,0 +1,135 @@
+﻿#cardMain {
+    border-radius: 15px;
+    box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.15) !important;
+    background: white;
+}
+
+#filterBtn {
+    background: var(--matcha-light) !important;
+    border: var(--matcha-super-light) !important;
+    font-size: 15px;
+}
+
+    #filterBtn:hover {
+        background: var(--matcha-super-light) !important;
+    }
+
+#collapseHeader {
+    float: right;
+    min-height: 50px !important;
+}
+
+#fillterIcon svg g [fill] {
+    fill: var(--matcha-light);
+}
+
+#produceBtn {
+    color: var(--matcha-light) !important;
+    border-color: var(--matcha-light) !important;
+}
+
+    #produceBtn i {
+        color: var(--matcha-light) !important;
+    }
+
+    #produceBtn:hover {
+        background: var(--matcha-light) !important;
+        color: #fff !important;
+    }
+
+        #produceBtn:hover i {
+            color: #fff !important;
+        }
+
+        #warehouse_select2 {
+            width: 100% !important;
+        }
+
+.select2 {
+    width: 100% !important;
+}
+
+#kt_card_4 {
+    background-color: var(--white-green) !important;
+}
+
+.modal-content {
+    border-radius: 20px !important;
+}
+
+.detail-header {
+    background: rgb(114,129,86);
+    background: linear-gradient(180deg, rgba(114,129,86,1) 1%, rgba(180,188,165,1) 55%, rgba(255,255,255,1) 100%);
+    backdrop-filter: blur(20px);
+    border-radius: 20px 20px 0 0 !important;
+    min-height: 100px;
+    border: none;
+}
+
+    .detail-header .close:hover i{
+        color: white !important;
+    }
+
+body.modal-open {
+    overflow-x: hidden !important;
+}
+
+#poCode {
+    font-size: 30px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.nav-tab-modal {
+    margin-top: -10px;
+}
+
+    .nav-item .active .nav-icon i {
+        color: var(--matcha) !important
+    }
+
+    .nav-item .active .nav-text {
+        color: var(--matcha) !important
+    }
+
+.nav-item:hover .nav-icon i {
+    color: var(--matcha) !important
+}
+
+.nav-item:hover .nav-text {
+    color: var(--matcha) !important
+}
+
+.tab-pane {
+    padding: 15px;
+}
+
+.checkbox.checkbox-success > #machineOK:checked ~ span {
+    background-color: var(--matcha-light) !important;
+}
+
+#cuttingDieMoldModal {
+    backdrop-filter: blur(5px);
+}
+
+    #cuttingDieMoldModal .modal-content {
+        box-shadow: 0 .5rem 1rem rgba(0, 0, 0, 0.5);
+    }
+
+.description-text {
+    text-align: center;
+    margin-top: 10px;
+    color: var(--matcha-text);
+}
+
+.rectangle {
+    width: 40px;
+    height: 40px;
+    margin: 10px auto;
+    border-radius: 10px;
+    background: linear-gradient(to right, #f7dcdc, #fff);
+}
+
+.navi-item {
+    cursor: pointer !important;
+}
