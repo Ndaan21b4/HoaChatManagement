@@ -1,0 +1,177 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="dbhoachatModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AVAILABLECER">
+          <Key>
+            <PropertyRef Name="STT" />
+          </Key>
+          <Property Name="STT" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="255" />
+          <Property Name="CAS" Type="nvarchar" MaxLength="255" />
+          <Property Name="CT" Type="nvarchar" MaxLength="255" />
+          <Property Name="LimitOfYear" Type="int" />
+          <Property Name="Note" Type="nvarchar" MaxLength="255" />
+          <Property Name="Status" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="GPDDK">
+          <Key>
+            <PropertyRef Name="STT" />
+          </Key>
+          <Property Name="STT" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CAS" Type="nvarchar" MaxLength="255" />
+          <Property Name="NameVn" Type="nvarchar" MaxLength="255" />
+          <Property Name="NameUs" Type="nvarchar" MaxLength="255" />
+          <Property Name="HSCode" Type="nvarchar" MaxLength="255" />
+          <Property Name="CT" Type="nvarchar" MaxLength="255" />
+          <Property Name="Precursor" Type="nvarchar" MaxLength="255" />
+          <Property Name="LimitOfYear" Type="int" />
+          <Property Name="Note" Type="nvarchar" MaxLength="255" />
+          <Property Name="Status" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="GPHC">
+          <Key>
+            <PropertyRef Name="STT" />
+          </Key>
+          <Property Name="STT" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CAS" Type="nvarchar" MaxLength="255" />
+          <Property Name="NameVn" Type="nvarchar" MaxLength="255" />
+          <Property Name="NameUs" Type="nvarchar" MaxLength="255" />
+          <Property Name="HSCode" Type="nvarchar" MaxLength="255" />
+          <Property Name="CT" Type="nvarchar" MaxLength="255" />
+          <Property Name="LimitOfYear" Type="int" />
+          <Property Name="Note" Type="nvarchar" MaxLength="255" />
+          <Property Name="Status" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityContainer Name="dbhoachatModelStoreContainer">
+          <EntitySet Name="AVAILABLECER" EntityType="Self.AVAILABLECER" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="GPDDK" EntityType="Self.GPDDK" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="GPHC" EntityType="Self.GPHC" Schema="dbo" store:Type="Tables" />
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="dbhoachatModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="dbhoachatEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="GPDDKs" EntityType="dbhoachatModel.GPDDK" />
+          <EntitySet Name="GPHCs" EntityType="dbhoachatModel.GPHC" />
+          <EntitySet Name="AVAILABLECERs" EntityType="dbhoachatModel.AVAILABLECER" />
+        </EntityContainer>
+        <EntityType Name="GPDDK">
+          <Key>
+            <PropertyRef Name="STT" />
+          </Key>
+          <Property Name="STT" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CAS" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="NameVn" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="NameUs" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="HSCode" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="CT" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Precursor" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="LimitOfYear" Type="Int32" />
+          <Property Name="Note" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="GPHC">
+          <Key>
+            <PropertyRef Name="STT" />
+          </Key>
+          <Property Name="STT" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CAS" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="NameVn" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="NameUs" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="HSCode" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="CT" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="LimitOfYear" Type="Int32" />
+          <Property Name="Note" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="AVAILABLECER">
+          <Key>
+            <PropertyRef Name="STT" />
+          </Key>
+          <Property Name="STT" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="CAS" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="CT" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="LimitOfYear" Type="Int32" />
+          <Property Name="Note" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="dbhoachatModelStoreContainer" CdmEntityContainer="dbhoachatEntities">
+          <EntitySetMapping Name="GPDDKs">
+            <EntityTypeMapping TypeName="dbhoachatModel.GPDDK">
+              <MappingFragment StoreEntitySet="GPDDK">
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Note" ColumnName="Note" />
+                <ScalarProperty Name="LimitOfYear" ColumnName="LimitOfYear" />
+                <ScalarProperty Name="Precursor" ColumnName="Precursor" />
+                <ScalarProperty Name="CT" ColumnName="CT" />
+                <ScalarProperty Name="HSCode" ColumnName="HSCode" />
+                <ScalarProperty Name="NameUs" ColumnName="NameUs" />
+                <ScalarProperty Name="NameVn" ColumnName="NameVn" />
+                <ScalarProperty Name="CAS" ColumnName="CAS" />
+                <ScalarProperty Name="STT" ColumnName="STT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GPHCs">
+            <EntityTypeMapping TypeName="dbhoachatModel.GPHC">
+              <MappingFragment StoreEntitySet="GPHC">
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Note" ColumnName="Note" />
+                <ScalarProperty Name="LimitOfYear" ColumnName="LimitOfYear" />
+                <ScalarProperty Name="CT" ColumnName="CT" />
+                <ScalarProperty Name="HSCode" ColumnName="HSCode" />
+                <ScalarProperty Name="NameUs" ColumnName="NameUs" />
+                <ScalarProperty Name="NameVn" ColumnName="NameVn" />
+                <ScalarProperty Name="CAS" ColumnName="CAS" />
+                <ScalarProperty Name="STT" ColumnName="STT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AVAILABLECERs">
+            <EntityTypeMapping TypeName="dbhoachatModel.AVAILABLECER">
+              <MappingFragment StoreEntitySet="AVAILABLECER">
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Note" ColumnName="Note" />
+                <ScalarProperty Name="LimitOfYear" ColumnName="LimitOfYear" />
+                <ScalarProperty Name="CT" ColumnName="CT" />
+                <ScalarProperty Name="CAS" ColumnName="CAS" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="STT" ColumnName="STT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

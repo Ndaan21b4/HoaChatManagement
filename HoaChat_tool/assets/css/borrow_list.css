@@ -1,0 +1,41 @@
+﻿body.modal-open {
+    overflow-x: hidden !important;
+}
+
+/* Chỉ áp dụng cho container cụ thể */
+.custom-container {
+    padding: 0;
+}
+
+.custom-logo-img {
+    width: 40%;
+}
+/* Định nghĩa responsive cho custom-content */
+@media (max-width: 768px) {
+    .custom-content {
+        flex-direction: column !important; /* Chuyển các phần tử thành dạng cột */
+        align-items: center !important; /* Căn giữa các phần tử theo chiều ngang */
+        justify-content: center !important; /* Căn giữa các phần tử theo chiều dọc */
+        text-align: center; /* Căn giữa văn bản */
+    }
+
+    .custom-logo {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important; /* Đảm bảo logo nằm giữa */
+    }
+
+    .custom-logo img {
+        margin-top: 1rem;
+        margin-bottom: 1rem; /* Thêm khoảng cách dưới logo */
+    }
+
+    .custom-logo span {
+        margin-top: 0.5rem; /* Thêm khoảng cách giữa các phần tử */
+    }
+
+    .custom-title {
+        margin-top: 1rem; /* Khoảng cách phía trên tiêu đề */
+        text-align: center; /* Căn giữa tiêu đề */
+    }
+}
