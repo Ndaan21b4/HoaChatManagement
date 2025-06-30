@@ -8,8 +8,25 @@ namespace HoaChat_tool
         // For more information on bundling, visit https://go.microsoft.com/fwlink/?LinkId=301862
         public static void RegisterBundles(BundleCollection bundles)
         {
+            bundles.Add(new ScriptBundle("~/bundles/common").Include(
+              "~/assets/js/Layout/layout.js"));
+            // Bundle for plugins
+            bundles.Add(new ScriptBundle("~/bundles/plugins").Include(
+                        "~/assets/plugins/global/plugins.bundle.js",
+                        "~/assets/plugins/custom/prismjs/prismjs.bundle.js",
+                        "~/assets/js/scripts.bundle.js"));
+
+            // Bundle for custom scripts
+            bundles.Add(new ScriptBundle("~/bundles/custom").Include(
+                        "~/assets/js/pages/crud/forms/widgets/select2.js",
+                         "~/assets/plugins/custom/jstree/jstree.bundle.js",
+
+                        "~/assets/js/Layout/search_plugin.js",
+                        //"~/assets/js/Auth/Login.js",
+                        "~/Scripts/jquery.signalR-2.4.3.min.js"));
+
             bundles.Add(new ScriptBundle("~/bundles/jquery").Include(
-                        "~/Scripts/jquery-{version}.js"));
+                                      "~/Scripts/jquery-3.7.0.js"));
 
             bundles.Add(new ScriptBundle("~/bundles/jqueryval").Include(
                         "~/Scripts/jquery.validate*"));
@@ -25,6 +42,7 @@ namespace HoaChat_tool
             bundles.Add(new StyleBundle("~/Content/css").Include(
                       "~/Content/bootstrap.css",
                       "~/Content/site.css"));
+            BundleTable.EnableOptimizations = true;
         }
     }
 }

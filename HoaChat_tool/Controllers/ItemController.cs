@@ -4,7 +4,6 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using HoaChat_tool.Models;
-using PMS.Models;
 using System.Data.Entity;
 using System.Linq.Dynamic.Core;
 
@@ -18,7 +17,6 @@ namespace HoaChat_tool.Controllers
         {
             return View();
         }
-
         [HttpPost]
         public JsonResult ShowList(ItemData.pagination pagination, ItemData.Sort sort, ItemData.query query)
         {
@@ -37,6 +35,9 @@ namespace HoaChat_tool.Controllers
                 if (query.No_ == null)
                     query.No_ = "";
                 else query.No_ = query.No_.ToUpper();
+                if (query.No__2 == null)
+                    query.No__2 = "";
+                else query.No__2 = query.No__2.ToUpper();
                 if (query.Search_Description == null)
                     query.Search_Description = "";
                 else query.Search_Description = query.Search_Description.ToUpper();
@@ -47,23 +48,24 @@ namespace HoaChat_tool.Controllers
                 else startDate = query.Last_Date_Modified.ToString("yyyy-MM-dd");
 
                 var dataPO = from p in db.HAPHAN_GOLIVE_Item
-                             where p.No_.Contains(query.No_)
-                                && p.Search_Description.Contains(query.Search_Description)
-                                && (query.Routing_No_ != "" ? (query.Routing_No_ == "Empty" ? p.Routing_No_ == "" : p.Routing_No_ == query.Routing_No_) : p.Routing_No_.Contains(query.Routing_No_))
+                             where p.No__2.Contains(query.No__2)
+                                &&( p.No_.Contains(query.Search_Description)
+                                || p.Search_Description.Contains(query.Search_Description)
+                                || p.Description_2.Contains(query.Search_Description)
+                                || p.Description.Contains(query.Search_Description))
                                 && DbFunctions.TruncateTime(p.Last_Date_Modified).ToString().Contains(startDate)
                                 && p.Inventory_Posting_Group == "HOACHAT"
+                                && !string.IsNullOrEmpty(p.No__2)
                              select new ItemData.query()
                              {
                                  No_ = p.No_,
                                  No__2 = p.No__2,
-                                 No__3 = p.No__3,
                                  Description = p.Description,
                                  Search_Description = p.Search_Description,
+                                 Description_2 = p.Description_2,
                                  Inventory = db.HAPHAN_GOLIVE_Item_Ledger_Entry
                                     .Where(i => i.Item_No_ == p.No_ && i.Open == 1)
                                     .Sum(x => (decimal?)x.Remaining_Quantity) ?? 0,
-                                 Production_BOM_No_ = p.Production_BOM_No_,
-                                 Routing_No_ = p.Routing_No_,
                                  Base_Unit_of_Measure = p.Base_Unit_of_Measure,
                                  Unit_Price = p.Unit_Price,
                                  Last_Date_Modified = p.Last_Date_Modified,

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace PMS.Models
+namespace HoaChat_tool.Models
 {
     public class ItemData
     {
