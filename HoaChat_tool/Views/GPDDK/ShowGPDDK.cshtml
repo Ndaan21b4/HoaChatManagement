@@ -103,21 +103,6 @@
 
     <script>
         var datatable;
-        var GPHC = function () {
-            $.ajax({
-                url: '/GPDDK/GetAVLER',
-                type: 'POST',
-
-                success: function (response) {
-                    console.log(response);
-                    // Handle the response from the server
-                },
-                error: function (xhr, status, error) {
-                    console.error('Error:', error);
-                    // Handle errors here
-                }
-            });
-        };
         $('#btnAdd').on('click', function () {
             $('#modalContainer').html(buildModal('create'));
             $('#dynamicModal').modal('show');
@@ -240,13 +225,7 @@
                 sortable: true,
                 pagination: true,
                 columns: [
-                    {
-                        field: 'STT',
-                        title: 'ID',
-                        textAlign: 'center',
-                        width: 40,
-                        autoHide: false
-                    },
+
                     {
                         field: 'CAS',
                         title: 'CAS',
@@ -257,25 +236,23 @@
                         field: 'NameVn',
                         title: 'Tên tiếng Việt',
                         textAlign: 'center',
-                        autoHide: false
-                    },
+                        visible: false                    },
                     {
                         field: 'NameUs',
                         title: 'Tên tiếng Anh',
                         textAlign: 'center',
-                        autoHide: true
-                    },
+                        visible: false                    },
                     {
                         field: 'HSCode',
                         title: 'Mã số HS',
                         textAlign: 'center',
-                        autoHide: true
+                        autoHide: false
                     },
                     {
                         field: 'CT',
-                        title: 'Công thúc',
-                        textAlign: 'center',
-                        autoHide: true
+                        title: 'Công thức hóa học',
+                        textAlign: 'start',
+                        autoHide: false
                     },
                     {
                         field: 'Precursor',
@@ -287,7 +264,7 @@
                         field: 'LimitOfYear',
                         title: 'kg/năm',
                         textAlign: 'center',
-                        autoHide: true,
+                        autoHide: false,
                         width: 60
 
                     },
@@ -295,12 +272,13 @@
                         field: 'Note',
                         title: 'Ghi chú',
                         textAlign: 'center',
-                        autoHide: true
+                        autoHide: false
                     },
                     {
                         field: 'Actions',
                         title: 'Thao tác',
                         sortable: false,
+                        autoHide: false,
                         width: 120,
 
                         textAlign: 'center',
