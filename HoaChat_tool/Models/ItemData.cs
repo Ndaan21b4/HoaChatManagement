@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace HoaChat_tool.Models
+namespace PMS.Models
 {
     public class ItemData
     {
@@ -24,6 +24,8 @@ namespace HoaChat_tool.Models
             public string No_ { get; set; }
             public string No__2 { get; set; }
             public string No__3 { get; set; }
+            public string CAS { get; set; }
+            public string generalSearch { get; set; }
             public string Description { get; set; }
             public string Description_2 { get; set; }
             public string Search_Description { get; set; }
