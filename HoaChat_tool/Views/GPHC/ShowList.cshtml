@@ -49,7 +49,7 @@
 
                             </div>
                         </div>
-                        <div id="importFormWrapper" class="mt-5"></div>
+                        <div id="importFormWrapper" class="col-lg-12 mt-5 d-flex justify-content-end"></div>
 
 
                     </div>
@@ -371,24 +371,17 @@
 
             $('#btnAddExcell').on('click', function () {
                 if (!isFormVisible) {
-                    const requiredFields = [
-                        "CAS", "NameVn", "NameUs", "HSCode", "CT",
-                        "LimitOfYear", "Note"
-                    ];
+
 
                     const formHtml = `
-                <div class="card mt-4 p-4 border shadow" id="importFormCard">
-                    <h4 class="mb-3">Import từ Excel</h4>
-                    <input type="file" class="form-control mb-3" id="fileExcell" />
-                    <div id="InputContainer" style="display: none;">
-                        <h5 class="mt-4">Mapping giữa field và tên cột Excel:</h5>
-                        <div id="fieldInputContainer" class="row"></div>
-                        <button class="btn btn-primary mt-3" id="submitFile">SUBMIT</button>
-                    </div>
-                </div>`;
+               <div class="card mt-4 p-4 border shadow" id="importFormCard">
+                   <h4 class="mb-3">Import từ Excel</h4>
+                   <input type="file" class="form-control mb-3" id="fileExcell" />
+
+                       <button class="btn btn-primary mt-3" id="submitFile">SUBMIT</button>
+               </div>`;
 
                     $('#importFormWrapper').html(formHtml);
-                    renderFieldInputs(requiredFields);
                     attachExcelUploadEvents();
 
                     isFormVisible = true;
@@ -441,10 +434,9 @@
 
                 const formData = new FormData();
                 formData.append("file", fileInput.files[0]);
-                formData.append("mapping", JSON.stringify(mappingObj));
 
                 $.ajax({
-                    url: '/gphc/ImportExcellGPHC',
+                    url: '/GPHC/ImportExcellGPHC',
                     type: 'POST',
                     data: formData,
                     contentType: false,

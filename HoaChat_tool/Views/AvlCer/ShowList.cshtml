@@ -6,7 +6,7 @@
 <div class="card card-custom" id="cardMain">
     <div class="card-header flex-wrap border-0 pt-6 pb-0">
         <div class="card-title">
-            <h2 class="card-label">Danh mục Hà Phan đã có giấy phép</h2>
+            <h2 class="card-label">Danh mục yêu cầu giấy phép đăng ký</h2>
         </div>
     </div>
     <div class="card-body">
@@ -48,8 +48,9 @@
                                 </button>
 
                             </div>
+
                         </div>
-                        <div id="importFormWrapper" class="mt-5"></div>
+                        <div id="importFormWrapper" class="col-lg-12 mt-5 d-flex justify-content-end"></div>
 
 
                     </div>
@@ -98,7 +99,6 @@
         <div class="datatable datatable-dark datatable-bordered datatable-head-custom" id="datatableItem" style="width: 100%;"></div>
     </div>
 </div>
-
 @section scripts{
 
     <script>
@@ -128,45 +128,45 @@
             const title = isEdit ? 'Chỉnh sửa chất đăng ký' : 'Thêm chất cần đăng ký';
             const submitButton = isEdit ? 'Cập nhật' : 'Thêm';
             return `
-                <div class="modal fade" id="dynamicModal" tabindex="-1" role="dialog" aria-labelledby="addModalLabel" aria-hidden="true">
-                  <div class="modal-dialog modal-lg" role="document">
-                    <div class="modal-content">
-                      <form id="dynamicForm">
-                        <div class="modal-header">
-                          <h5 class="modal-title">${title}</h5>
-                          <button type="button" class="close" data-dismiss="modal" aria-label="Đóng">
-                            <span aria-hidden="true">&times;</span>
-                          </button>
-                        </div>
-                        <div class="modal-body row">
-                          ${generateInput('Mã CAS', 'CAS', 'text', true, data.CAS)}
-                          ${generateInput('Tên tiếng Việt', 'Name', 'text', false, data.Name)}
-                          ${generateInput('Công thức', 'CT', 'text', false, data.CT)}
-                          ${generateInput('Giới hạn (kg/năm)', 'LimitOfYear', 'number', false, data.LimitOfYear)}
-                          ${generateInput('Trạng thái', 'Note', 'text', false, data.Note)}
+                    <div class="modal fade" id="dynamicModal" tabindex="-1" role="dialog" aria-labelledby="addModalLabel" aria-hidden="true">
+                      <div class="modal-dialog modal-lg" role="document">
+                        <div class="modal-content">
+                          <form id="dynamicForm">
+                            <div class="modal-header">
+                              <h5 class="modal-title">${title}</h5>
+                              <button type="button" class="close" data-dismiss="modal" aria-label="Đóng">
+                                <span aria-hidden="true">&times;</span>
+                              </button>
+                            </div>
+                            <div class="modal-body row">
+                              ${generateInput('Mã CAS', 'CAS', 'text', true, data.CAS)}
+                              ${generateInput('Tên tiếng Việt', 'Name', 'text', false, data.Name)}
+                              ${generateInput('Công thức', 'CT', 'text', false, data.CT)}
+                              ${generateInput('Giới hạn (kg/năm)', 'LimitOfYear', 'number', false, data.LimitOfYear)}
+                              ${generateInput('Trạng thái', 'Note', 'text', false, data.Note)}
 
-                          <div class="form-group col-md-12">
-                            <label>Ghi chú</label>
-                            <textarea class="form-control" name="Note" rows="2">${data.Note || ''}</textarea>
-                          </div>
-                          <input type="hidden" name="STT" value="${data.STT || ''}" />
+                              <div class="form-group col-md-12">
+                                <label>Ghi chú</label>
+                                <textarea class="form-control" name="Note" rows="2">${data.Note || ''}</textarea>
+                              </div>
+                              <input type="hidden" name="STT" value="${data.STT || ''}" />
+                            </div>
+                            <div class="modal-footer">
+                              <button type="submit" class="btn btn-primary">${submitButton}</button>
+                              <button type="button" class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+                            </div>
+                          </form>
                         </div>
-                        <div class="modal-footer">
-                          <button type="submit" class="btn btn-primary">${submitButton}</button>
-                          <button type="button" class="btn btn-secondary" data-dismiss="modal">Hủy</button>
-                        </div>
-                      </form>
-                    </div>
-                  </div>
-                </div>`;
+                      </div>
+                    </div>`;
         }
 
         function generateInput(label, name, type = 'text', required = false, value = '') {
             return `
-    <div class="form-group col-md-6">
-        <label>${label}</label>
-        <input type="${type}" name="${name}" class="form-control" ${required ? 'required' : ''} value="${value || ''}">
-    </div>`;
+        <div class="form-group col-md-6">
+            <label>${label}</label>
+            <input type="${type}" name="${name}" class="form-control" ${required ? 'required' : ''} value="${value || ''}">
+        </div>`;
         }
 
         // Xử lý submit form động
@@ -201,7 +201,7 @@
 
             $.ajax({
                 url: urlaction,
-                type:'POST',
+                type: 'POST',
                 data: formData,
                 success: function (res) {
                     if (res.success) {
@@ -290,12 +290,12 @@
                         overflow: 'visible',
                         template: function (row) {
                             return `            <a href="javascript:void(0);" class="btn btn-sm btn-clean btn-icon mr-2 edit-btn" title="Chỉnh sửa" data-id="${row.STT}">
-                <i class="fas fa-edit text-primary"></i>
-            </a>
-            <a href="javascript:void(0);" class="btn btn-sm btn-clean btn-icon delete-btn" title="Xóa" data-id="${row.STT}">
-                <i class="fas fa-trash-alt text-danger"></i>
-            </a>
-                            `;
+                    <i class="fas fa-edit text-primary"></i>
+                </a>
+                <a href="javascript:void(0);" class="btn btn-sm btn-clean btn-icon delete-btn" title="Xóa" data-id="${row.STT}">
+                    <i class="fas fa-trash-alt text-danger"></i>
+                </a>
+                                `;
                         }
                     }
 
@@ -361,24 +361,17 @@
 
             $('#btnAddExcell').on('click', function () {
                 if (!isFormVisible) {
-                    const requiredFields = [
-                        "CAS", "Name", "CT",
-                        "LimitOfYear","Note"
-                    ];
+
 
                     const formHtml = `
                 <div class="card mt-4 p-4 border shadow" id="importFormCard">
                     <h4 class="mb-3">Import từ Excel</h4>
                     <input type="file" class="form-control mb-3" id="fileExcell" />
-                    <div id="InputContainer" style="display: none;">
-                        <h5 class="mt-4">Mapping giữa field và tên cột Excel:</h5>
-                        <div id="fieldInputContainer" class="row"></div>
+
                         <button class="btn btn-primary mt-3" id="submitFile">SUBMIT</button>
-                    </div>
                 </div>`;
 
                     $('#importFormWrapper').html(formHtml);
-                    renderFieldInputs(requiredFields);
                     attachExcelUploadEvents();
 
                     isFormVisible = true;
@@ -431,8 +424,6 @@
 
                 const formData = new FormData();
                 formData.append("file", fileInput.files[0]);
-                formData.append("mapping", JSON.stringify(mappingObj));
-
                 $.ajax({
                     url: '/AvlCer/ImportExcellAvlCer',
                     type: 'POST',
@@ -442,7 +433,7 @@
                     success: function (response) {
                         if (response.success) {
                             alert(response.message || 'Import thành công!');
-                            $('#datatableItem').KTDatatable().reload();
+                            $('#datatableItem').KTDatatable('reload');
                             $('#importFormWrapper').empty(); // Ẩn form sau khi import
                         } else {
                             alert("Lỗi: " + (response.message || 'Không rõ lỗi'));

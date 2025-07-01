@@ -13,10 +13,10 @@ namespace HoaChat_tool.Models
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class dbhoachatEntities : DbContext
+    public partial class HoaChat_ToolEntities : DbContext
     {
-        public dbhoachatEntities()
-            : base("name=dbhoachatEntities")
+        public HoaChat_ToolEntities()
+            : base("name=HoaChat_ToolEntities")
         {
         }
     
@@ -25,8 +25,10 @@ namespace HoaChat_tool.Models
             throw new UnintentionalCodeFirstException();
         }
     
+        public virtual DbSet<AVAILABLECER> AVAILABLECERs { get; set; }
         public virtual DbSet<GPDDK> GPDDKs { get; set; }
         public virtual DbSet<GPHC> GPHCs { get; set; }
-        public virtual DbSet<AVAILABLECER> AVAILABLECERs { get; set; }
+        public virtual DbSet<Legal_documents> Legal_documents { get; set; }
+        public virtual DbSet<sysdiagram> sysdiagrams { get; set; }
     }
 }

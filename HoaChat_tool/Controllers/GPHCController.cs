@@ -21,7 +21,7 @@ namespace HoaChat_tool.Controllers
     public class GPHCController : Controller
     {
 
-        private readonly dbhoachatEntities db = new dbhoachatEntities();
+        private readonly HoaChat_ToolEntities db = new HoaChat_ToolEntities();
 
         // GET: GPHC
         public ActionResult ShowList()
@@ -205,7 +205,7 @@ namespace HoaChat_tool.Controllers
         }
 
         [HttpPost]
-        public JsonResult ImportExcellGPHC(HttpPostedFileBase file, string mapping)
+        public JsonResult ImportExcellGPHC(HttpPostedFileBase file)
         {
             try
             {
@@ -214,7 +214,16 @@ namespace HoaChat_tool.Controllers
                     return Json(new { success = false, message = "Vui lòng chọn tệp để tải lên." }, JsonRequestBehavior.AllowGet);
                 }
 
-                var mappingData = JsonConvert.DeserializeObject<Dictionary<string, string>>(mapping);
+                var mappingData = new Dictionary<string, string>
+        {
+            { "CAS", "Mã CAS" },
+            { "NameVn", "Tên hóa chất theo tiếng Việt" },
+            { "NameUs", "Tên hóa chất theo tiếng Anh" },
+            { "HSCode", "Mã số hải quan (mã HS) (1)" },
+            { "CT", "Công thức hóa học" },
+            { "LimitOfYear", "Đã có GP (kg/ năm)" },
+            { "Note", "Lưu ý đặc biệt" }
+        };
                 var expectedHeaders = new HashSet<string>(mappingData.Values.Select(s => Normalize(s)));
 
                 var modelList = new List<GPHC>();
@@ -222,27 +231,22 @@ namespace HoaChat_tool.Controllers
                 using (var package = new ExcelPackage(file.InputStream))
                 {
                     var worksheet = package.Workbook.Worksheets.FirstOrDefault();
+                    if (worksheet == null)
+                        return Json(new { success = false, message = "Không tìm thấy sheet trong file." });
+
                     int rowCount = worksheet.Dimension.Rows;
                     int colCount = worksheet.Dimension.Columns;
-
                     if (rowCount < 2 || colCount < 1)
-                    {
-                        return Json(new { success = false, message = "Tệp không hợp lệ hoặc không có dữ liệu." }, JsonRequestBehavior.AllowGet);
-                    }
+                        return Json(new { success = false, message = "Tệp không hợp lệ hoặc không có dữ liệu." });
 
                     int headerRow = -1;
                     Dictionary<int, string> columnIndexToProp = new Dictionary<int, string>();
 
-                    // 🔍 Tìm dòng tiêu đề
                     for (int row = 1; row <= rowCount; row++)
                     {
                         var rowHeaders = new List<string>();
                         for (int col = 1; col <= colCount; col++)
-                        {
                             rowHeaders.Add(Normalize(worksheet.Cells[row, col].Text.Trim()));
-                        }
-
-                        Debug.WriteLine($"🔎 Row {row} headers: {string.Join(" | ", rowHeaders)}");
 
                         if (expectedHeaders.All(h => rowHeaders.Contains(h)))
                         {
@@ -252,14 +256,9 @@ namespace HoaChat_tool.Controllers
                                 string normalizedHeader = Normalize(worksheet.Cells[row, col].Text.Trim());
                                 if (mappingData.Values.Select(Normalize).Contains(normalizedHeader))
                                 {
-                                    string propName = mappingData
-                                        .FirstOrDefault(p => Normalize(p.Value) == normalizedHeader).Key;
-
+                                    string propName = mappingData.FirstOrDefault(p => Normalize(p.Value) == normalizedHeader).Key;
                                     if (!string.IsNullOrEmpty(propName))
-                                    {
                                         columnIndexToProp[col] = propName;
-                                        Debug.WriteLine($"✔ Cột {col} map '{worksheet.Cells[row, col].Text}' ➜ prop: {propName}");
-                                    }
                                 }
                             }
                             break;
@@ -269,7 +268,6 @@ namespace HoaChat_tool.Controllers
                     if (headerRow == -1)
                         return Json(new { success = false, message = "Không tìm thấy dòng tiêu đề phù hợp." });
 
-                    // 📥 Đọc dữ liệu
                     for (int row = headerRow + 1; row <= rowCount; row++)
                     {
                         var model = new GPHC();
@@ -279,7 +277,6 @@ namespace HoaChat_tool.Controllers
                         {
                             int col = kv.Key;
                             string propName = kv.Value;
-
                             string cellValue = worksheet.Cells[row, col].Text?.Trim();
                             if (string.IsNullOrEmpty(cellValue)) continue;
 
@@ -290,27 +287,16 @@ namespace HoaChat_tool.Controllers
                                 {
                                     object convertedValue = Convert.ChangeType(cellValue, Nullable.GetUnderlyingType(propInfo.PropertyType) ?? propInfo.PropertyType);
                                     propInfo.SetValue(model, convertedValue);
-
                                     if (propName == "Status") hasStatus = true;
-
-                                    //  Debug.WriteLine($"➡ Row {row} | Col {col} ➜ {propName} = {convertedValue}");
                                 }
                                 catch (Exception ex)
                                 {
-                                    return Json(new { success = false, message = $"Lỗi khi chuyển đổi giá trị cho cột '{propName}': {ex.Message}" });
+                                    return Json(new { success = false, message = $"Lỗi khi chuyển đổi cột '{propName}' dòng {row}: {ex.Message}" });
                                 }
                             }
                         }
-
-                        // Gán Status mặc định nếu chưa có
                         if (!hasStatus)
-                        {
-                            var statusProp = typeof(GPHC).GetProperty("Status");
-                            if (statusProp != null && statusProp.CanWrite)
-                            {
-                                statusProp.SetValue(model, "ACTIVE");
-                            }
-                        }
+                            typeof(GPHC).GetProperty("Status")?.SetValue(model, "ACTIVE");
 
                         modelList.Add(model);
                     }

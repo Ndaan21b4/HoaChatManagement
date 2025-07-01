@@ -20,7 +20,7 @@ namespace HoaChat_tool.Controllers
 {
     public class GPDDKController : Controller
     {
-        private readonly dbhoachatEntities db = new dbhoachatEntities();
+        private readonly HoaChat_ToolEntities db = new HoaChat_ToolEntities();
         // GET: HoaChat
         public ActionResult ShowGPDDK()
         {
@@ -207,7 +207,7 @@ namespace HoaChat_tool.Controllers
         }
 
         [HttpPost]
-        public JsonResult ImportExcellGPDK(HttpPostedFileBase file, string mapping)
+        public JsonResult ImportExcellGPDKserver(HttpPostedFileBase file, string mapping)
         {
             try
             {
@@ -330,6 +330,121 @@ namespace HoaChat_tool.Controllers
         }
 
 
+        [HttpPost]
+        public JsonResult ImportExcellGPDK(HttpPostedFileBase file)
+        {
+            try
+            {
+                if (file == null || file.ContentLength == 0)
+                {
+                    return Json(new { success = false, message = "Vui lòng chọn tệp để tải lên." }, JsonRequestBehavior.AllowGet);
+                }
+
+                var mappingData = new Dictionary<string, string>
+        {
+            { "CAS", "Mã số CAS" },
+            { "NameVn", "Tên hóa chất theo tiếng Việt" },
+            { "NameUs", "Tên hóa chất theo tiếng Anh" },
+            { "HSCode", "Mã số HS(1)" },
+            { "CT", "Công thức hóa học" },
+            { "Precursor", "Tiền chất" },
+            { "LimitOfYear", "Đã có GP (kg/ năm)" },
+            { "Note", "Lưu ý đặc biệt" }
+        };
+                var expectedHeaders = new HashSet<string>(mappingData.Values.Select(s => Normalize(s)));
+
+                var modelList = new List<GPDDK>();
+
+                using (var package = new ExcelPackage(file.InputStream))
+                {
+                    var worksheet = package.Workbook.Worksheets.FirstOrDefault();
+                    if (worksheet == null)
+                        return Json(new { success = false, message = "Không tìm thấy sheet trong file." });
+
+                    int rowCount = worksheet.Dimension.Rows;
+                    int colCount = worksheet.Dimension.Columns;
+                    if (rowCount < 2 || colCount < 1)
+                        return Json(new { success = false, message = "Tệp không hợp lệ hoặc không có dữ liệu." });
+
+                    int headerRow = -1;
+                    Dictionary<int, string> columnIndexToProp = new Dictionary<int, string>();
+
+                    for (int row = 1; row <= rowCount; row++)
+                    {
+                        var rowHeaders = new List<string>();
+                        for (int col = 1; col <= colCount; col++)
+                            rowHeaders.Add(Normalize(worksheet.Cells[row, col].Text.Trim()));
+
+                        if (expectedHeaders.All(h => rowHeaders.Contains(h)))
+                        {
+                            headerRow = row;
+                            for (int col = 1; col <= colCount; col++)
+                            {
+                                string normalizedHeader = Normalize(worksheet.Cells[row, col].Text.Trim());
+                                if (mappingData.Values.Select(Normalize).Contains(normalizedHeader))
+                                {
+                                    string propName = mappingData.FirstOrDefault(p => Normalize(p.Value) == normalizedHeader).Key;
+                                    if (!string.IsNullOrEmpty(propName))
+                                        columnIndexToProp[col] = propName;
+                                }
+                            }
+                            break;
+                        }
+                    }
+
+                    if (headerRow == -1)
+                        return Json(new { success = false, message = "Không tìm thấy dòng tiêu đề phù hợp." });
+
+                    for (int row = headerRow + 1; row <= rowCount; row++)
+                    {
+                        var model = new GPDDK();
+                        bool hasStatus = false;
+
+                        foreach (var kv in columnIndexToProp)
+                        {
+                            int col = kv.Key;
+                            string propName = kv.Value;
+                            string cellValue = worksheet.Cells[row, col].Text?.Trim();
+                            if (string.IsNullOrEmpty(cellValue)) continue;
+
+                            PropertyInfo propInfo = typeof(GPDDK).GetProperty(propName);
+                            if (propInfo != null)
+                            {
+                                try
+                                {
+                                    object convertedValue = Convert.ChangeType(cellValue, Nullable.GetUnderlyingType(propInfo.PropertyType) ?? propInfo.PropertyType);
+                                    propInfo.SetValue(model, convertedValue);
+                                    if (propName == "Status") hasStatus = true;
+                                }
+                                catch (Exception ex)
+                                {
+                                    return Json(new { success = false, message = $"Lỗi khi chuyển đổi cột '{propName}' dòng {row}: {ex.Message}" });
+                                }
+                            }
+                        }
+
+                        // ❗ Bỏ qua nếu thiếu CAS hoặc NameVn
+                        if (string.IsNullOrWhiteSpace(model.CAS) || string.IsNullOrWhiteSpace(model.NameVn))
+                            continue;
+
+                        if (!hasStatus)
+                            typeof(GPDDK).GetProperty("Status")?.SetValue(model, "ACTIVE");
+
+                        modelList.Add(model);
+                    }
+
+                    db.GPDDKs.AddRange(modelList);
+                    db.SaveChanges();
+                }
+
+                return Json(new { success = true, message = $"Thêm thành công {modelList.Count} dòng." });
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
+        }
+            
         //END GPDDK
     }
 }

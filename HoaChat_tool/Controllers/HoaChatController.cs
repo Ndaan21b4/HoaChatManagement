@@ -20,7 +20,7 @@ namespace HoaChat_tool.Controllers
 {
     public class HoaChatController : Controller
     {   
-        private readonly dbhoachatEntities db = new dbhoachatEntities();
+        private readonly HoaChat_ToolEntities db = new HoaChat_ToolEntities();
         // GET: HoaChat
         public ActionResult Index()
         {

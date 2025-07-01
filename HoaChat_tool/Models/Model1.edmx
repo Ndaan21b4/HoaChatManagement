@@ -1,0 +1,277 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="HoaChat_ToolModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AVAILABLECER">
+          <Key>
+            <PropertyRef Name="STT" />
+          </Key>
+          <Property Name="STT" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="255" />
+          <Property Name="CAS" Type="nvarchar" MaxLength="255" />
+          <Property Name="CT" Type="nvarchar" MaxLength="255" />
+          <Property Name="LimitOfYear" Type="int" />
+          <Property Name="Note" Type="nvarchar" MaxLength="255" />
+          <Property Name="Status" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="GPDDK">
+          <Key>
+            <PropertyRef Name="STT" />
+          </Key>
+          <Property Name="STT" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CAS" Type="nvarchar" MaxLength="255" />
+          <Property Name="NameVn" Type="nvarchar" MaxLength="255" />
+          <Property Name="NameUs" Type="nvarchar" MaxLength="255" />
+          <Property Name="HSCode" Type="nvarchar" MaxLength="255" />
+          <Property Name="CT" Type="nvarchar" MaxLength="255" />
+          <Property Name="Precursor" Type="nvarchar" MaxLength="255" />
+          <Property Name="LimitOfYear" Type="int" />
+          <Property Name="Note" Type="nvarchar" MaxLength="255" />
+          <Property Name="Status" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="GPHC">
+          <Key>
+            <PropertyRef Name="STT" />
+          </Key>
+          <Property Name="STT" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CAS" Type="nvarchar" MaxLength="255" />
+          <Property Name="NameVn" Type="nvarchar" MaxLength="255" />
+          <Property Name="NameUs" Type="nvarchar" MaxLength="255" />
+          <Property Name="HSCode" Type="nvarchar" MaxLength="255" />
+          <Property Name="CT" Type="nvarchar" MaxLength="255" />
+          <Property Name="LimitOfYear" Type="int" />
+          <Property Name="Note" Type="nvarchar" MaxLength="255" />
+          <Property Name="Status" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Legal_documents">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="250" />
+          <Property Name="Effect" Type="datetime" />
+          <Property Name="Place_of_issue" Type="nvarchar" MaxLength="250" />
+          <Property Name="Manager" Type="nvarchar" MaxLength="250" />
+          <Property Name="OriginalPath" Type="nvarchar" MaxLength="250" />
+          <Property Name="CopyPath" Type="nvarchar" MaxLength="250" />
+          <Property Name="AttackFile" Type="nvarchar" MaxLength="250" />
+          <Property Name="CreateDate" Type="datetime" />
+          <Property Name="CreateBy" Type="nvarchar" MaxLength="250" />
+          <Property Name="ModifyDate" Type="datetime" />
+          <Property Name="ModifyBy" Type="nvarchar" MaxLength="250" />
+          <Property Name="Status" Type="bit" />
+          <Property Name="Notification_period_value" Type="int" />
+          <Property Name="Notification_period_unit" Type="nvarchar" MaxLength="10" />
+          <Property Name="Notice" Type="nchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityContainer Name="HoaChat_ToolModelStoreContainer">
+          <EntitySet Name="AVAILABLECER" EntityType="Self.AVAILABLECER" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="GPDDK" EntityType="Self.GPDDK" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="GPHC" EntityType="Self.GPHC" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Legal_documents" EntityType="Self.Legal_documents" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="HoaChat_ToolModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="AVAILABLECER">
+          <Key>
+            <PropertyRef Name="STT" />
+          </Key>
+          <Property Name="STT" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="CAS" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="CT" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="LimitOfYear" Type="Int32" />
+          <Property Name="Note" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="GPDDK">
+          <Key>
+            <PropertyRef Name="STT" />
+          </Key>
+          <Property Name="STT" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CAS" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="NameVn" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="NameUs" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="HSCode" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="CT" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Precursor" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="LimitOfYear" Type="Int32" />
+          <Property Name="Note" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="GPHC">
+          <Key>
+            <PropertyRef Name="STT" />
+          </Key>
+          <Property Name="STT" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CAS" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="NameVn" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="NameUs" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="HSCode" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="CT" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="LimitOfYear" Type="Int32" />
+          <Property Name="Note" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Legal_documents">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Effect" Type="DateTime" Precision="3" />
+          <Property Name="Place_of_issue" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Manager" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="OriginalPath" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="CopyPath" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="AttackFile" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="CreateDate" Type="DateTime" Precision="3" />
+          <Property Name="CreateBy" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="ModifyDate" Type="DateTime" Precision="3" />
+          <Property Name="ModifyBy" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="Boolean" />
+          <Property Name="Notification_period_value" Type="Int32" />
+          <Property Name="Notification_period_unit" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Notice" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+        </EntityType>
+        <EntityType Name="sysdiagram">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityContainer Name="HoaChat_ToolEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="AVAILABLECERs" EntityType="Self.AVAILABLECER" />
+          <EntitySet Name="GPDDKs" EntityType="Self.GPDDK" />
+          <EntitySet Name="GPHCs" EntityType="Self.GPHC" />
+          <EntitySet Name="Legal_documents" EntityType="Self.Legal_documents" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagram" />
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="HoaChat_ToolModelStoreContainer" CdmEntityContainer="HoaChat_ToolEntities">
+          <EntitySetMapping Name="AVAILABLECERs">
+            <EntityTypeMapping TypeName="HoaChat_ToolModel.AVAILABLECER">
+              <MappingFragment StoreEntitySet="AVAILABLECER">
+                <ScalarProperty Name="STT" ColumnName="STT" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="CAS" ColumnName="CAS" />
+                <ScalarProperty Name="CT" ColumnName="CT" />
+                <ScalarProperty Name="LimitOfYear" ColumnName="LimitOfYear" />
+                <ScalarProperty Name="Note" ColumnName="Note" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GPDDKs">
+            <EntityTypeMapping TypeName="HoaChat_ToolModel.GPDDK">
+              <MappingFragment StoreEntitySet="GPDDK">
+                <ScalarProperty Name="STT" ColumnName="STT" />
+                <ScalarProperty Name="CAS" ColumnName="CAS" />
+                <ScalarProperty Name="NameVn" ColumnName="NameVn" />
+                <ScalarProperty Name="NameUs" ColumnName="NameUs" />
+                <ScalarProperty Name="HSCode" ColumnName="HSCode" />
+                <ScalarProperty Name="CT" ColumnName="CT" />
+                <ScalarProperty Name="Precursor" ColumnName="Precursor" />
+                <ScalarProperty Name="LimitOfYear" ColumnName="LimitOfYear" />
+                <ScalarProperty Name="Note" ColumnName="Note" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GPHCs">
+            <EntityTypeMapping TypeName="HoaChat_ToolModel.GPHC">
+              <MappingFragment StoreEntitySet="GPHC">
+                <ScalarProperty Name="STT" ColumnName="STT" />
+                <ScalarProperty Name="CAS" ColumnName="CAS" />
+                <ScalarProperty Name="NameVn" ColumnName="NameVn" />
+                <ScalarProperty Name="NameUs" ColumnName="NameUs" />
+                <ScalarProperty Name="HSCode" ColumnName="HSCode" />
+                <ScalarProperty Name="CT" ColumnName="CT" />
+                <ScalarProperty Name="LimitOfYear" ColumnName="LimitOfYear" />
+                <ScalarProperty Name="Note" ColumnName="Note" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Legal_documents">
+            <EntityTypeMapping TypeName="HoaChat_ToolModel.Legal_documents">
+              <MappingFragment StoreEntitySet="Legal_documents">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Effect" ColumnName="Effect" />
+                <ScalarProperty Name="Place_of_issue" ColumnName="Place_of_issue" />
+                <ScalarProperty Name="Manager" ColumnName="Manager" />
+                <ScalarProperty Name="OriginalPath" ColumnName="OriginalPath" />
+                <ScalarProperty Name="CopyPath" ColumnName="CopyPath" />
+                <ScalarProperty Name="AttackFile" ColumnName="AttackFile" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="CreateBy" ColumnName="CreateBy" />
+                <ScalarProperty Name="ModifyDate" ColumnName="ModifyDate" />
+                <ScalarProperty Name="ModifyBy" ColumnName="ModifyBy" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Notification_period_value" ColumnName="Notification_period_value" />
+                <ScalarProperty Name="Notification_period_unit" ColumnName="Notification_period_unit" />
+                <ScalarProperty Name="Notice" ColumnName="Notice" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="HoaChat_ToolModel.sysdiagram">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
