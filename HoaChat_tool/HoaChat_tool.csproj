@@ -213,6 +213,7 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\ItemController.cs" />
+    <Compile Include="Controllers\LegalController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -372,6 +373,7 @@
     <Content Include="assets\css\loading.css" />
     <Content Include="assets\css\login.custom.css" />
     <Content Include="assets\css\pages\login\classic\login-6.css" />
+    <Content Include="assets\css\pages\wizard\wizard-1.css" />
     <Content Include="assets\css\prod_order\prod_order.css" />
     <Content Include="assets\css\style.bundle.css" />
     <Content Include="assets\css\themes\layout\aside\dark.css" />
@@ -383,6 +385,8 @@
     <Content Include="assets\css\themes\layout\header\menu\dark.css" />
     <Content Include="assets\css\themes\layout\header\menu\light.css" />
     <Content Include="assets\js\Item\item.js" />
+    <Content Include="assets\js\Legal\addLegal.js" />
+    <Content Include="assets\js\Legal\listLegal.js" />
     <Content Include="assets\js\pages\crud\datatables\advanced\column-rendering.js" />
     <Content Include="assets\js\pages\crud\datatables\advanced\column-visibility.js" />
     <Content Include="assets\js\pages\crud\datatables\advanced\footer-callback.js" />
@@ -1965,6 +1969,7 @@
     <Content Include="Views\Home\Contact.cshtml" />
     <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Views\Item\Index.cshtml" />
+    <Content Include="Views\Legal\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
