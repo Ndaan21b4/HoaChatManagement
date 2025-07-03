@@ -1,458 +1,89 @@
 ﻿
 @{
-    ViewBag.Title = "SHOWLIST";
+    ViewBag.Title = "ShowList";
 }
+
 <link href="/assets/css/prod_order/prod_order.css" rel="stylesheet">
+
 <div class="card card-custom" id="cardMain">
     <div class="card-header flex-wrap border-0 pt-6 pb-0">
         <div class="card-title">
-            <h2 class="card-label">Danh mục yêu cầu giấy phép đăng ký</h2>
+            <h2 class="card-label">Danh mục công ty đã có giấy phép</h2>
         </div>
     </div>
+
     <div class="card-body">
-        <div class="mb-7">
-            <div class="row align-items-center">
-                <div class="col-xl-12">
-                    <div class="row">
-                        <div class="col-lg-4 mb-2">
-                            <div class="input-group">
-                                <div class="input-group-prepend">
-                                    <span class="input-group-text line-height-0 py-0">
-                                        <span class="svg-icon svg-icon-2x" id="filterIcon">
-
-                                        </span>
-                                    </span>
-                                </div>
-                                <input type="text" class="form-control" placeholder="Mã CAS..." id="CASSearch" aria-label="Mã CAS">
-                            </div>
-                        </div>
-                        <div class="col-lg-4 mb-2">
-                            <div class="input-group">
-                                <div class="input-group-prepend">
-                                    <span class="input-group-text line-height-0 py-0">
-                                        <span class="svg-icon svg-icon-2x" id="filterIcon">
-
-                                        </span>
-                                    </span>
-                                </div>
-                                <input type="text" class="form-control" placeholder="Tìm kiếm..." id="generalSearch" aria-label="Tìm kiếm chung">
-                            </div>
-                        </div>
-                        <div class="col-lg-4 mb-2 d-flex justify-content-end align-items-center">
-                            <div class="btn-group" role="group" aria-label="Thao tác">
-                                <button type="button" id="btnAdd" class="btn btn-success font-weight-bold px-4">
-                                    <i class="fas fa-plus-circle mr-1"></i> Thêm
-                                </button>
-                                <button type="button" id="btnAddExcell" class="btn btn-primary font-weight-bold px-4">
-                                    <i class="fas fa-file-import mr-1"></i> Thêm EXCELL
-                                </button>
-
-                            </div>
-
-                        </div>
-                        <div id="importFormWrapper" class="col-lg-12 mt-5 d-flex justify-content-end"></div>
-
-
+        <!-- Tìm kiếm -->
+        <div class="row mb-5">
+            <div class="col-md-4 mb-2">
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text bg-white border-right-0">
+                            <img src="~/assets/media/hoachat/Search.png" style="width: 20px; height: 20px;" />
+                        </span>
                     </div>
+                    <input type="text" class="form-control border-left-0" placeholder="Mã CAS..." id="CASSearch">
                 </div>
             </div>
-
-            <!-- Bộ lọc -->
-            <div class="card card-custom card-collapsed mt-5" data-card="true" id="kt_card_4">
-                <div id="collapseHeader" class="card-header">
-                    <div class="card-toolbar col-12">
-                        <a href="#" class="col-12" data-card-tool="toggle">
-                            <div class="card-title d-flex align-items-center justify-content-center">
-                                <h3 class="card-label text-hover-success font-weight-bold">Bộ lọc</h3>
-                                <span class="svg-icon svg-icon-2x ml-2" id="filterIcon">
-
-                                </span>
-                            </div>
-                        </a>
+            <div class="col-md-4 mb-2">
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text bg-white border-right-0">
+                            <img src="~/assets/media/hoachat/Search.png" style="width: 20px; height: 20px;" />
+                        </span>
                     </div>
-                </div>
-                <div class="card-body row">
-                    <div class="form-group col-md-6">
-                        <h5 class="font-weight-bold">Thông tin lọc</h5>
-                        <div class="form-group row">
-                            <label class="col-lg-3 col-form-label text-left">Ngày chỉnh sửa cuối</label>
-                            <div class="col-lg-9">
-                                <div class="input-group date">
-                                    <input type="text" class="form-control" id="last_datetimepicker" placeholder="Chọn ngày chỉnh sửa cuối" readonly>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="form-group col-md-6">
-                        <div class="form-group row">
-                            <label class="col-lg-3 col-form-label text-left">Mã QTCN:</label>
-                            <div class="col-lg-9" id="routingSelect">
-                                <!-- dropdown hoặc select2 gắn sau -->
-                            </div>
-                        </div>
-                    </div>
+                    <input type="text" class="form-control border-left-0" placeholder="Tìm kiếm chung..." id="generalSearch">
                 </div>
             </div>
+            <div class="col-md-4 d-flex justify-content-end align-items-center">
+                <button type="button" id="btnAdd" class="btn btn-success mr-2">
+                    <i class="fas fa-plus-circle mr-1"></i> Thêm
+                </button>
+                <button type="button" id="btnAddExcell" class="btn btn-primary">
+                    <i class="fas fa-file-import mr-1"></i> Thêm EXCEL
+                </button>
+            </div>
+            @*<div style="width:250px; height:250px">
+                    <canvas id="myChart"></canvas>
+                </div>*@
         </div>
+
+        <!-- Modal + Datatable -->
         <div id="modalContainer"></div>
-        <!-- Datatable -->
-        <div class="datatable datatable-dark datatable-bordered datatable-head-custom" id="datatableItem" style="width: 100%;"></div>
+        <div id="datatableItem" class="datatable datatable-bordered w-100"></div>
     </div>
+
+    <input type="file" id="fileExcelHidden" class="d-none" accept=".xlsx,.xls" />
 </div>
-@section scripts{
 
-    <script>
-        var datatable;
-        var AvlCer = function () {
-            $.ajax({
-                url: '/AvlCer/GetAVLER',
-                type: 'POST',
+<style>
+    .was-validated .form-control:invalid {
+        border-color: #dc3545;
+        box-shadow: 0 0 0 0.2rem rgba(220,53,69,.25);
+    }
 
-                success: function (response) {
-                    console.log(response);
-                    // Handle the response from the server
-                },
-                error: function (xhr, status, error) {
-                    console.error('Error:', error);
-                    // Handle errors here
-                }
-            });
-        };
-        $('#btnAdd').on('click', function () {
-            $('#modalContainer').html(buildModal('create'));
-            $('#dynamicModal').modal('show');
-        })
+    .swal2-popup.import-result-popup {
+        height: 720px !important;
+        overflow: auto;
+    }
 
-        function buildModal(mode = 'create', data = {}) {
-            const isEdit = mode === 'edit';
-            const title = isEdit ? 'Chỉnh sửa chất đăng ký' : 'Thêm chất cần đăng ký';
-            const submitButton = isEdit ? 'Cập nhật' : 'Thêm';
-            return `
-                    <div class="modal fade" id="dynamicModal" tabindex="-1" role="dialog" aria-labelledby="addModalLabel" aria-hidden="true">
-                      <div class="modal-dialog modal-lg" role="document">
-                        <div class="modal-content">
-                          <form id="dynamicForm">
-                            <div class="modal-header">
-                              <h5 class="modal-title">${title}</h5>
-                              <button type="button" class="close" data-dismiss="modal" aria-label="Đóng">
-                                <span aria-hidden="true">&times;</span>
-                              </button>
-                            </div>
-                            <div class="modal-body row">
-                              ${generateInput('Mã CAS', 'CAS', 'text', true, data.CAS)}
-                              ${generateInput('Tên tiếng Việt', 'Name', 'text', false, data.Name)}
-                              ${generateInput('Công thức', 'CT', 'text', false, data.CT)}
-                              ${generateInput('Giới hạn (kg/năm)', 'LimitOfYear', 'number', false, data.LimitOfYear)}
-                              ${generateInput('Trạng thái', 'Note', 'text', false, data.Note)}
-
-                              <div class="form-group col-md-12">
-                                <label>Ghi chú</label>
-                                <textarea class="form-control" name="Note" rows="2">${data.Note || ''}</textarea>
-                              </div>
-                              <input type="hidden" name="STT" value="${data.STT || ''}" />
-                            </div>
-                            <div class="modal-footer">
-                              <button type="submit" class="btn btn-primary">${submitButton}</button>
-                              <button type="button" class="btn btn-secondary" data-dismiss="modal">Hủy</button>
-                            </div>
-                          </form>
-                        </div>
-                      </div>
-                    </div>`;
-        }
-
-        function generateInput(label, name, type = 'text', required = false, value = '') {
-            return `
-        <div class="form-group col-md-6">
-            <label>${label}</label>
-            <input type="${type}" name="${name}" class="form-control" ${required ? 'required' : ''} value="${value || ''}">
-        </div>`;
-        }
-
-        // Xử lý submit form động
-        $(document).on('submit', '#dynamicAddForm', function (e) {
-            e.preventDefault();
-            var formData = $(this).serialize();
-
-            $.ajax({
-                url: '/AvlCer/CreateAvlCer',
-                type: 'POST',
-                data: formData,
-                success: function (response) {
-                    if (response.success) {
-                        toastr.success('Thêm thành công');
-                        $('#dynamicAddModal').modal('hide');
-                        datatable.reload();
-                    } else {
-                        toastr.error(response.message || 'Thêm thất bại');
-                    }
-                },
-                error: function (response) {
-                    toastr.error(response.message || 'Thêm thất bại');
-                }
-            })
-        });
-        $(document).on('submit', '#dynamicForm', function (e) {
-            e.preventDefault();
-            const formData = $(this).serialize();
-            const isEdit = !!$('[name="STT"]').val();
-            const urlaction = isEdit ? '/AvlCer/UpdateAvlCer' : ' /AvlCer/CreateAvlCer';
+    .badge-cas {
+        display: inline-block;
+        color: #333;
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 13px;
+        margin: 2px 2px;
+        white-space: nowrap;
+    }
+</style>
 
 
-            $.ajax({
-                url: urlaction,
-                type: 'POST',
-                data: formData,
-                success: function (res) {
-                    if (res.success) {
-                        toastr.success(isEdit ? 'Cập nhật thành công' : 'Thêm mới thành công');
-                        $('#dynamicModal').modal('hide');
-                        datatable.reload();
-                    } else {
-                        toastr.error(res.message || 'Thao tác thất bại');
-                    }
-                },
-                error: function (res) {
-                    toastr.error('Lỗi kết nối');
+@section scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="~/assets/js/hoachat/avlcer.js"></script>
 
-                }
-            })
-        });
-
-        function loadTable() {
-            datatable = $('#datatableItem').KTDatatable({
-                data: {
-                    type: 'remote',
-                    source: {
-                        read: {
-                            url: '/AvlCer/GetAvlCer',
-                            method: 'POST'
-                        }
-                    },
-                    pageSize: 10, // display 20 records per page
-                    serverPaging: true,
-                    serverFiltering: true,
-                    serverSorting: true,
-                    saveState: false,
-                },
-
-                sortable: true,
-                pagination: true,
-                columns: [
-                    {
-                        field: 'STT',
-                        title: 'ID',
-                        textAlign: 'center',
-                        width: 40,
-                        autoHide: false
-                    },
-                    {
-                        field: 'Name',
-                        title: 'Tên hóa chất',
-                        textAlign: 'center',
-                        autoHide: false
-                    },
-                    {
-                        field: 'CAS',
-                        title: 'CAS',
-                        textAlign: 'center',
-                        autoHide: false
-                    },
-                    {
-                        field: 'CT',
-                        title: 'Công thúc',
-                        textAlign: 'center',
-                        autoHide: true
-                    },
-                    {
-                        field: 'LimitOfYear',
-                        title: 'kg/năm',
-                        textAlign: 'center',
-                        autoHide: true,
-                        width: 60
-
-                    },
-                    {
-                        field: 'Note',
-                        title: 'Trạng thái',
-                        textAlign: 'center',
-                        autoHide: true,
-                        width: 60
-
-                    },
-                    {
-                        field: 'Actions',
-                        title: 'Thao tác',
-                        sortable: false,
-                        width: 120,
-
-                        textAlign: 'center',
-                        overflow: 'visible',
-                        template: function (row) {
-                            return `            <a href="javascript:void(0);" class="btn btn-sm btn-clean btn-icon mr-2 edit-btn" title="Chỉnh sửa" data-id="${row.STT}">
-                    <i class="fas fa-edit text-primary"></i>
-                </a>
-                <a href="javascript:void(0);" class="btn btn-sm btn-clean btn-icon delete-btn" title="Xóa" data-id="${row.STT}">
-                    <i class="fas fa-trash-alt text-danger"></i>
-                </a>
-                                `;
-                        }
-                    }
-
-                    // Có thể thêm nhiều cột nữa...
-                ]
-            });
-
-        }
-        $(document).on('click', '.edit-btn', function () {
-            const id = $(this).data('id');
-
-            $.ajax({
-                url: '/AvlCer/GetAvlCerId',
-                type: 'POST',
-                data: { id: id },
-                success: function (res) {
-                    if (res && res.data) {
-                        $('#modalContainer').html(buildModal('edit', res.data));
-                        $('#dynamicModal').modal('show');
-                    } else {
-                        toastr.error("Không tìm thấy dữ liệu");
-                    }
-                },
-                error: function () {
-                    toastr.error("Lỗi khi lấy dữ liệu");
-                }
-            });
-
-        });
-
-        $(document).on('click', '.delete-btn', function () {
-            const id = $(this).data('id');
-            if (confirm(`Bạn có muốn xóa không?`)) {
-                $.ajax({
-                    url: '/AvlCer/SoftDeleteAvlCer',
-                    type: 'POST',
-                    data: { id: id },
-                    success: function (res) {
-                        if (res.success) {
-                            toastr.success(res.message);
-                            datatable.reload();
-                        } else {
-                            toastr.error(res.message || "Lỗi khi xóa mềm");
-                        }
-                    },
-                    error: function () {
-                        toastr.error("Lỗi kết nối khi gửi yêu cầu xóa mềm");
-                    }
-                });
-            }
-        })
-        $(document).on('keyup', '#CASSearch', function () {
-            datatable.search($(this).val().toLowerCase(), 'CAS');
-        });
-        $(document).on('keyup', '#generalSearch', function () {
-            datatable.search($(this).val().toLowerCase(), 'generalSearch');
-        });
-
-
-
-        function setupExcelImport() {
-            let isFormVisible = false;
-
-            $('#btnAddExcell').on('click', function () {
-                if (!isFormVisible) {
-
-
-                    const formHtml = `
-                <div class="card mt-4 p-4 border shadow" id="importFormCard">
-                    <h4 class="mb-3">Import từ Excel</h4>
-                    <input type="file" class="form-control mb-3" id="fileExcell" />
-
-                        <button class="btn btn-primary mt-3" id="submitFile">SUBMIT</button>
-                </div>`;
-
-                    $('#importFormWrapper').html(formHtml);
-                    attachExcelUploadEvents();
-
-                    isFormVisible = true;
-                } else {
-                    $('#importFormWrapper').empty(); // Ẩn form nếu đã hiển thị
-                    isFormVisible = false;
-                }
-            });
-        }
-
-        function renderFieldInputs(fieldNames) {
-            const container = $('#fieldInputContainer');
-            container.empty();
-
-            fieldNames.forEach(field => {
-                const wrapper = $('<div>').addClass('form-group col-md-6');
-                const label = $('<label>').addClass('form-label').attr('for', field).text(field);
-                const input = $('<input>').addClass('form-control').attr({
-                    type: 'text',
-                    id: field,
-                    name: field,
-                    placeholder: `Nhập tên cột Excel cho ${field}`
-                });
-                wrapper.append(label).append(input);
-                container.append(wrapper);
-            });
-        }
-
-        function attachExcelUploadEvents() {
-            $('#fileExcell').on('change', function () {
-                const hasFile = this.files.length > 0;
-                $('#InputContainer').toggle(hasFile);
-            });
-
-            $('#submitFile').on('click', function () {
-                const fileInput = document.getElementById("fileExcell");
-                if (fileInput.files.length === 0) {
-                    alert("Bạn chưa chọn file Excel.");
-                    return;
-                }
-
-                const mappingObj = {};
-                $('#fieldInputContainer input').each(function () {
-                    const field = $(this).attr('id');
-                    const mappedValue = $(this).val().trim();
-                    if (mappedValue) {
-                        mappingObj[field] = mappedValue;
-                    }
-                });
-
-                const formData = new FormData();
-                formData.append("file", fileInput.files[0]);
-                $.ajax({
-                    url: '/AvlCer/ImportExcellAvlCer',
-                    type: 'POST',
-                    data: formData,
-                    contentType: false,
-                    processData: false,
-                    success: function (response) {
-                        if (response.success) {
-                            alert(response.message || 'Import thành công!');
-                            $('#datatableItem').KTDatatable('reload');
-                            $('#importFormWrapper').empty(); // Ẩn form sau khi import
-                        } else {
-                            alert("Lỗi: " + (response.message || 'Không rõ lỗi'));
-                        }
-                    },
-                    error: function () {
-                        alert("Có lỗi xảy ra trong quá trình upload file.");
-                    }
-                });
-            });
-        }
-
-
-
-
-        $(document).ready(function () {
-            loadTable()
-            setupExcelImport();
-
-        });
-    </script>
 }
+
+
+

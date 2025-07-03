@@ -28,7 +28,5 @@ namespace HoaChat_tool.Models
         public virtual DbSet<AVAILABLECER> AVAILABLECERs { get; set; }
         public virtual DbSet<GPDDK> GPDDKs { get; set; }
         public virtual DbSet<GPHC> GPHCs { get; set; }
-        public virtual DbSet<Legal_documents> Legal_documents { get; set; }
-        public virtual DbSet<sysdiagram> sysdiagrams { get; set; }
     }
 }

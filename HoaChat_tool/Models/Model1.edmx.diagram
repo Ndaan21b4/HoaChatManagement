@@ -4,12 +4,10 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="3898d80db57b499aae21e14c96ced4d3" Name="Diagram1">
-        <EntityTypeShape EntityType="HoaChat_ToolModel.AVAILABLECER" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HoaChat_ToolModel.GPDDK" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HoaChat_ToolModel.GPHC" Width="1.5" PointX="4.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HoaChat_ToolModel.Legal_documents" Width="1.5" PointX="0.75" PointY="4.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="HoaChat_ToolModel.sysdiagram" Width="1.5" PointX="2.75" PointY="4.75" IsExpanded="true" />
+      <Diagram DiagramId="3898d80db57b499aae21e14c96ced4d3" Name="Diagram1" ZoomLevel="89">
+        <EntityTypeShape EntityType="HoaChat_ToolModel.AVAILABLECER" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HoaChat_ToolModel.GPDDK" Width="1.5" PointX="2.75" PointY="0.75" />
+        <EntityTypeShape EntityType="HoaChat_ToolModel.GPHC" Width="1.5" PointX="4.75" PointY="0.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

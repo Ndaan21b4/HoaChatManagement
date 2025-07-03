@@ -20,6 +20,5 @@ namespace HoaChat_tool.Models
         public string CT { get; set; }
         public Nullable<int> LimitOfYear { get; set; }
         public string Note { get; set; }
-        public string Status { get; set; }
     }
 }
