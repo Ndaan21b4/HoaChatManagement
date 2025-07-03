@@ -20,9 +20,8 @@ var KTContactsAdd = function () {
 		// Initialize form wizard
 		_wizardObj = new KTWizard(_wizardEl, {
 			startStep: 1, // initial active step number
-			clickableSteps: false  // allow step clicking
+			clickableSteps: true,  // allow step clicking
 		});
-
 		// Validation before going to next page
 		_wizardObj.on('change', function (wizard) {
 			if (wizard.getStep() > wizard.getNewStep()) {
@@ -33,14 +32,13 @@ var KTContactsAdd = function () {
 			var validator = _validations[wizard.getStep() - 1]; // get validator for currnt step
 			if (validator) {
 				validator.validate().then(function (status) {
-					console.log(wizard.getStep())
 					if (status == 'Valid') {
 						//review
 						
 						if (wizard.getStep() == 3) {
 							setLegal()
 								.then(legal => {
-									var status = legal.Status != "on" ? "Không sử dụng" : "Sử dụng"
+									var status = legal.Status != "true" ? "Không sử dụng" : "Sử dụng"
 									var notification_period_unit = convertDate[legal.Notification_period_unit]
 									$('td[name="reviewName"]').text(legal.Name)
 									$('td[name="reviewEffect"]').text(legal.Effect)
@@ -52,7 +50,7 @@ var KTContactsAdd = function () {
 									$('td[name="reviewAttackFile"]').html(legal.filesInfo.join('<br>'))
 									$('td[name="reviewNotification_period_value"]').text(legal.Notification_period_value)
 									$('td[name="reviewNotification_period_unit"]').text(notification_period_unit)
-									$('td[name="reviewCommunication"]').text(legal.Communication.join(' & '))
+									$('td[name="reviewCommunication"]').text(legal.Communication)
 									// Gửi lên server tại đây nếu cần
 								})
 								.catch(err => {
@@ -104,25 +102,26 @@ var KTContactsAdd = function () {
 		// Submit event
 		_wizardObj.on('submit', function (wizard) {
 			Swal.fire({
-				text: "All is good! Please confirm the form submission.",
+				text: "Vui lòng xác nhận việc gửi biểu mẫu.",
 				icon: "success",
 				showCancelButton: true,
 				buttonsStyling: false,
-				confirmButtonText: "Yes, submit!",
-				cancelButtonText: "No, cancel",
+				confirmButtonText: "Xác nhận!",
+				cancelButtonText: "hủy",
 				customClass: {
 					confirmButton: "btn font-weight-bold btn-primary",
 					cancelButton: "btn font-weight-bold btn-default"
 				}
 			}).then(function (result) {
 				if (result.value) {
-					_formEl.submit(); // Submit form
+					/*_formEl.submit();*/ // Submit form
+					add();
 				} else if (result.dismiss === 'cancel') {
 					Swal.fire({
-						text: "Your form has not been submitted!.",
+						text: "Biểu mẫu của bạn chưa được gửi!.",
 						icon: "error",
 						buttonsStyling: false,
-						confirmButtonText: "Ok, got it!",
+						confirmButtonText: "Tiếp tục!",
 						customClass: {
 							confirmButton: "btn font-weight-bold btn-primary",
 						}
@@ -131,15 +130,52 @@ var KTContactsAdd = function () {
 			});
 		});
 	}
+	function add() {
+		try {
+			var files = myDropzone4.files;
+			var formData = new FormData();
+			// Thêm từng file
+			for (var i = 0; i < files.length; i++) {
+				formData.append("files", files[i]); // ⬅ đúng: append nhiều lần với cùng key
+			}
+            formData.append("legal", JSON.stringify(legal));
+            $.ajax({
+                url: '/legal/add', // Thay bằng URL server của bạn
+                type: 'POST',
+                data: formData,
+                processData: false,  // Không xử lý dữ liệu (do là FormData)
+                contentType: false,  // Không đặt content-type (do FormData tự xử lý)
+                success: function (response) {
+                    if (response.code == 200) {
+						toastr.success(response.msg)
+						$('#exampleModalSizeXL').modal('hide')
+						datatable.reload();
+						$('.dropzone-remove-all').click()
+						_wizardObj.goTo(1);
+						$('#kt_contact_add_form')[0].reset();
+						
+					} else {
+						toastr.error(response.msg)
+                    }
+                },
+                error: function (xhr, status, error) {
+					toastr.error('Lỗi: ' + error);
+                }
+            });
+        } catch (e) {
+            toastr.error(e)
+        }
+    }
 
-	function setLegal() {
+    function setLegal() {
 		return new Promise((resolve, reject) => {
 			try {
 				var name = $('input[name="Name"]').val().trim();
 				var effect = $('input[name="Effect"]').val();
 				var place_of_issue = $('input[name="Place_of_issue"]').val().trim();
 				var manager = $('input[name="Manager"]').val().trim();
-				var status = $('input[name="Status"]:checked').val();
+				var st = $('input[name="Status"]:checked').val();
+				var status = st != "on" ? false : true;
 				var originalPath = $('input[name="OriginalPath"]').val().trim();
 				var copyPath = $('input[name="CopyPath"]').val().trim();
 
@@ -152,7 +188,7 @@ var KTContactsAdd = function () {
 					return $(this).data('name');
 				}).get();
 
-				const legal = {
+			     legal = {
 					Name: name,
 					Effect: effect,
 					Place_of_issue: place_of_issue,
@@ -163,9 +199,8 @@ var KTContactsAdd = function () {
 					filesInfo: filesInfo,
 					Notification_period_value: notification_period_value,
 					Notification_period_unit: notification_period_unit,
-					Communication: communication
+					Communication: communication.join(',')
 				};
-
 				resolve(legal);
 			} catch (error) {
 				toastr.error(error);
@@ -275,7 +310,7 @@ var KTContactsAdd = function () {
 		previewNode.remove();
 
 	     myDropzone4 = new Dropzone(id, { // Make the whole body a dropzone
-			url: "/Legal/UplodaFile", // Set the url for your upload script location
+			url: "/upload", // Set the url for your upload script location
 			parallelUploads: 5,
 			previewTemplate: previewTemplate,
 			maxFilesize: 25, // Max filesize in MB
@@ -312,10 +347,7 @@ var KTContactsAdd = function () {
 
 		});
 
-		// Setup the buttons for all transfers
-		document.querySelector(id + " .dropzone-upload").onclick = function () {
-			myDropzone4.enqueueFiles(myDropzone4.getFilesWithStatus(Dropzone.ADDED));
-		};
+	
 
 		// Setup the button for remove all files
 		document.querySelector(id + " .dropzone-remove-all").onclick = function () {

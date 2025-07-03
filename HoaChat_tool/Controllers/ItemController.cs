@@ -32,17 +32,12 @@ namespace HoaChat_tool.Controllers
                 var dateDefault = new DateTime();
                 var startDate = "";
 
-                if (query.No_ == null)
-                    query.No_ = "";
-                else query.No_ = query.No_.ToUpper();
                 if (query.No__2 == null)
                     query.No__2 = "";
                 else query.No__2 = query.No__2.ToUpper();
                 if (query.Search_Description == null)
                     query.Search_Description = "";
                 else query.Search_Description = query.Search_Description.ToUpper();
-                if (query.Routing_No_ == null)
-                    query.Routing_No_ = "";
                 if (query.Last_Date_Modified == dateDefault)
                     startDate = "";
                 else startDate = query.Last_Date_Modified.ToString("yyyy-MM-dd");

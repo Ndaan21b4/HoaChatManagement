@@ -29,6 +29,7 @@ namespace HoaChat_tool.Models
             public string Search_Description { get; set; }
             public decimal Inventory { get; set; }
             public string Full_description { get; set; }
+            public string Name { get; set; }
             public string Production_BOM_No_ { get; set; }
             public string Routing_No_ { get; set; }
             public string Base_Unit_of_Measure { get; set; }

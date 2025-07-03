@@ -115,6 +115,12 @@
       <HintPath>..\packages\System.Diagnostics.DiagnosticSource.8.0.1\lib\net462\System.Diagnostics.DiagnosticSource.dll</HintPath>
     </Reference>
     <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.IO.Compression.ZipFile, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Compression.ZipFile.4.3.0\lib\net46\System.IO.Compression.ZipFile.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="System.IO.Pipelines, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.IO.Pipelines.8.0.0\lib\net462\System.IO.Pipelines.dll</HintPath>
     </Reference>
@@ -217,6 +223,9 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Models\AVAILABLECER.cs">
+      <DependentUpon>Hoachat.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\Bom_Line.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
@@ -240,6 +249,12 @@
     </Compile>
     <Compile Include="Models\Detail_Return_Form.cs">
       <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GPDDK.cs">
+      <DependentUpon>Hoachat.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GPHC.cs">
+      <DependentUpon>Hoachat.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\HAPHAN_GOLIVE_Dimension.cs">
       <DependentUpon>Model.tt</DependentUpon>
@@ -280,12 +295,30 @@
     <Compile Include="Models\HAPHAN_GOLIVE_Unit_of_Measure.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\Hoachat.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Hoachat.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Hoachat.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Hoachat.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Hoachat.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Hoachat.edmx</DependentUpon>
+    </Compile>
     <Compile Include="Models\ItemData.cs" />
     <Compile Include="Models\Items_Remaining_Quantity.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Item_Unit_of_Measure.cs">
       <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Legal_documents.cs">
+      <DependentUpon>Hoachat.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\LSX_Notify.cs">
       <DependentUpon>Model.tt</DependentUpon>
@@ -1876,6 +1909,16 @@
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
+    <Content Include="Models\Hoachat.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Hoachat.edmx</DependentUpon>
+      <LastGenOutput>Hoachat.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\Hoachat.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Hoachat.edmx</DependentUpon>
+      <LastGenOutput>Hoachat.cs</LastGenOutput>
+    </Content>
     <Content Include="Models\Model.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>Model.edmx</DependentUpon>
@@ -1941,6 +1984,13 @@
     <Content Include="assets\plugins\global\fonts\summernote\summernote.ttf" />
     <Content Include="assets\plugins\global\fonts\summernote\summernote.woff" />
     <Content Include="assets\plugins\global\fonts\summernote\summernote.woff2" />
+    <EntityDeploy Include="Models\Hoachat.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>Hoachat.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\Hoachat.edmx.diagram">
+      <DependentUpon>Hoachat.edmx</DependentUpon>
+    </Content>
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
@@ -1973,6 +2023,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="Uploads\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\bootstrap.rtl.min.css.map" />
