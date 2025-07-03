@@ -23,7 +23,6 @@
     padding: 0 20px;
     font-family: Montserrat;
     position: relative;
-    
 }
 
 .bg-form {
@@ -157,7 +156,7 @@ svg path {
 }
 
 @keyframes textAnimation {
-    from{
+    from {
         stroke-dashoffset: 50;
     }
 
