@@ -15,32 +15,6 @@ function getHSGroupInfo(hsCode) {
     const groupKey = hsCode.substring(0, 2);
     return hsGroups[groupKey] || { name: 'Khác', color: '#f0f0f0', border: '#bbb' };
 }
-
-
-$(document).ready(function () {
-    loadTable();
-    setupExcelImport();
-
-    $('#btnAdd').click(() => {
-        $('#modalContainer').html(buildModal('create'));
-        $('#dynamicModal').modal('show');
-    });
-
-    $('#CASSearch').on('keyup', function () {
-        datatable.search($(this).val().toLowerCase(), 'CAS');
-    });
-
-    $('#generalSearch').on('keyup', function () {
-        datatable.search($(this).val().toLowerCase(), 'generalSearch');
-    });
-});
-
-
-
-
-
-
-
 function buildModal(mode = 'create', data = {}) {
     const isEdit = mode === 'edit';
     const title = isEdit ? '🛠 Chỉnh sửa chất đăng ký' : '➕ Thêm chất cần đăng ký';
@@ -106,55 +80,6 @@ function generateInput(label, name, type, required, value = '', placeholder = ''
         <div class="invalid-feedback">Vui lòng nhập ${label.replace(/<[^>]*>/g, '')}.</div>
     </div>`;
 }
-
-
-$(document).on('submit', '#dynamicForm', function (e) {
-    e.preventDefault();
-
-    const form = this;
-    if (!form.checkValidity()) {
-        $(form).addClass('was-validated');
-        return;
-    }
-
-    const formDataArray = $(this).serializeArray();
-    const isEdit = !!formDataArray.find(x => x.name === 'STT' && x.value);
-    const casValue = formDataArray.find(x => x.name === 'CAS')?.value?.trim();
-
-    if (!casValue) {
-        toastr.error("Mã CAS không được để trống");
-        return;
-    }
-
-
-    $.ajax({
-        url: '/gphc/GetgphcCas',
-        type: 'POST',
-        data: { Cas: casValue },
-        success: function (res) {
-            if (res?.data) {
-                // CAS đã tồn tại → luôn chuyển sang chế độ chỉnh sửa
-                $('#dynamicModal').modal('hide');
-                setTimeout(() => {
-                    $('#modalContainer').html(buildModal('edit', res.data));
-                    $('#dynamicModal').modal('show');
-                    toastr.info("CAS đã tồn tại. Chuyển sang chỉnh sửa.");
-                }, 300);
-            } else {
-                // CAS chưa tồn tại
-                if (isEdit) {
-                    updateAvlCer(formDataArray);
-                } else {
-                    createAvlCer(formDataArray);
-                }
-            }
-        },
-        error: function () {
-            toastr.error("Không thể kiểm tra CAS.");
-        }
-    });
-});
-
 function createGPHC(formDataArray) {
     $.post('/GPHC/CreateGPHC', $.param(formDataArray), function (res) {
         if (res.success) {
@@ -166,7 +91,6 @@ function createGPHC(formDataArray) {
         }
     }).fail(() => toastr.error('Lỗi kết nối'));
 }
-
 function updateGPHC(formDataArray) {
     $.post('/GPHC/UpdateGPHC', $.param(formDataArray), function (res) {
         if (res.success) {
@@ -178,11 +102,6 @@ function updateGPHC(formDataArray) {
         }
     }).fail(() => toastr.error('Lỗi kết nối'));
 }
-
-
-
-
-
 function loadTable() {
     datatable = $('#datatableItem').KTDatatable({
         data: {
@@ -261,75 +180,6 @@ function loadTable() {
         ]
     });
 }
-
-$(document).on('click', '.edit-btn', function () {
-    const id = $(this).data('id');
-    $.post('/GPHC/GetGPHCId', { id }, function (res) {
-        if (res?.data) {
-            $('#modalContainer').html(buildModal('edit', res.data));
-            $('#dynamicModal').modal('show');
-        } else {
-            toastr.error("Không tìm thấy dữ liệu");
-        }
-    }).fail(() => toastr.error("Lỗi khi lấy dữ liệu"));
-});
-
-$(document).on('click', '.delete-btn', function () {
-    const id = $(this).data('id');
-    if (!id) return;
-
-    Swal.fire({
-        title: 'Bạn có chắc chắn muốn xóa?',
-        html: '<p style="font-size: 16px;">Khi xóa, <strong>tất cả dữ liệu liên quan</strong> sẽ không còn.</p>',
-        showCancelButton: true,
-        confirmButtonColor: '#d33',
-        cancelButtonColor: '#3085d6',
-        confirmButtonText: 'Xóa',
-        cancelButtonText: 'Hủy'
-    }).then((result) => {
-        if (result.isConfirmed) {
-            $.ajax({
-                url: '/GPHC/SoftDeleteGPHC',
-                type: 'POST',
-                data: { id: id },
-                beforeSend: function () {
-                    Swal.fire({
-                        title: 'Đang xử lý...',
-                        text: 'Vui lòng đợi giây lát',
-                        allowOutsideClick: false,
-                        didOpen: () => Swal.showLoading()
-                    });
-                },
-                success: function (res) {
-                    Swal.close(); // Đóng loading
-
-                    if (res.success) {
-                        toastr.success('Xóa dữ liệu thành công');
-
-                        datatable.reload();
-                    } else {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Xóa thất bại',
-                            text: res.message || 'Không thể xóa dữ liệu.'
-                        });
-                    }
-                },
-                error: function () {
-                    Swal.close();
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Lỗi hệ thống',
-                        text: 'Không thể kết nối đến máy chủ.'
-                    });
-                }
-            });
-        }
-    });
-});
-
-
-
 function toggleCasErrors() {
     const list = document.getElementById('casErrorList');
     const icon = document.getElementById('toggleIcon');
@@ -343,7 +193,6 @@ function toggleCasErrors() {
         icon.classList.add('fa-angle-down');
     }
 }
-
 function setupExcelImport() {
     $('#btnAddExcell').click(() => $('#fileExcelHidden').click());
 
@@ -372,7 +221,7 @@ function setupExcelImport() {
                 } else {
                     toastr.error("Lỗi: " + (res.message || 'Không rõ lỗi'));
                 }
-                $('#fileExcelHidden').val(''); // ✅ reset input file đúng cách
+                $('#fileExcelHidden').val(''); 
 
             },
             error: () => toastr.error("Có lỗi xảy ra trong quá trình upload file.")
@@ -460,3 +309,132 @@ function showImportResult(result) {
         }
     });
 }
+
+
+$(document).ready(function () {
+    loadTable();
+    setupExcelImport();
+
+    $('#btnAdd').click(() => {
+        $('#modalContainer').html(buildModal('create'));
+        $('#dynamicModal').modal('show');
+    });
+
+    $('#CASSearch').on('keyup', function () {
+        datatable.search($(this).val().toLowerCase(), 'CAS');
+    });
+
+    $('#generalSearch').on('keyup', function () {
+        datatable.search($(this).val().toLowerCase(), 'generalSearch');
+    });
+});
+$(document).on('click', '.edit-btn', function () {
+    const id = $(this).data('id');
+    $.post('/GPHC/GetGPHCId', { id }, function (res) {
+        if (res?.data) {
+            $('#modalContainer').html(buildModal('edit', res.data));
+            $('#dynamicModal').modal('show');
+        } else {
+            toastr.error("Không tìm thấy dữ liệu");
+        }
+    }).fail(() => toastr.error("Lỗi khi lấy dữ liệu"));
+});
+$(document).on('submit', '#dynamicForm', function (e) {
+    e.preventDefault();
+
+    const form = this;
+    if (!form.checkValidity()) {
+        $(form).addClass('was-validated');
+        return;
+    }
+
+    const formDataArray = $(this).serializeArray();
+    const isEdit = !!formDataArray.find(x => x.name === 'STT' && x.value);
+    const casValue = formDataArray.find(x => x.name === 'CAS')?.value?.trim();
+
+    if (!casValue) {
+        toastr.error("Mã CAS không được để trống");
+        return;
+    }
+
+
+    $.ajax({
+        url: '/gphc/GetgphcCas',
+        type: 'POST',
+        data: { Cas: casValue },
+        success: function (res) {
+            if (res?.data) {
+                // CAS đã tồn tại → luôn chuyển sang chế độ chỉnh sửa
+                $('#dynamicModal').modal('hide');
+                setTimeout(() => {
+                    $('#modalContainer').html(buildModal('edit', res.data));
+                    $('#dynamicModal').modal('show');
+                    toastr.info("CAS đã tồn tại. Chuyển sang chỉnh sửa.");
+                }, 300);
+            } else {
+                // CAS chưa tồn tại
+                if (isEdit) {
+                    updateAvlCer(formDataArray);
+                } else {
+                    createAvlCer(formDataArray);
+                }
+            }
+        },
+        error: function () {
+            toastr.error("Không thể kiểm tra CAS.");
+        }
+    });
+});
+$(document).on('click', '.delete-btn', function () {
+    const id = $(this).data('id');
+    if (!id) return;
+
+    Swal.fire({
+        title: 'Bạn có chắc chắn muốn xóa?',
+        html: '<p style="font-size: 16px;">Khi xóa, <strong>tất cả dữ liệu liên quan</strong> sẽ không còn.</p>',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Xóa',
+        cancelButtonText: 'Hủy'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            $.ajax({
+                url: '/GPHC/SoftDeleteGPHC',
+                type: 'POST',
+                data: { id: id },
+                beforeSend: function () {
+                    Swal.fire({
+                        title: 'Đang xử lý...',
+                        text: 'Vui lòng đợi giây lát',
+                        allowOutsideClick: false,
+                        didOpen: () => Swal.showLoading()
+                    });
+                },
+                success: function (res) {
+                    Swal.close(); // Đóng loading
+
+                    if (res.success) {
+                        toastr.success('Xóa dữ liệu thành công');
+
+                        datatable.reload();
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Xóa thất bại',
+                            text: res.message || 'Không thể xóa dữ liệu.'
+                        });
+                    }
+                },
+                error: function () {
+                    Swal.close();
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Lỗi hệ thống',
+                        text: 'Không thể kết nối đến máy chủ.'
+                    });
+                }
+            });
+        }
+    });
+});

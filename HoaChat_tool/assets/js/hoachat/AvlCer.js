@@ -1,7 +1,7 @@
 ﻿
-    var datatable;
-    let deleteId = null;
-    const hsGroups = {
+var datatable;
+let deleteId = null;
+const hsGroups = {
     '28': {name: 'Hoá chất vô cơ', color: '#e6ffe0', border: '#a8e6a3' },
     '29': {name: 'Hoá chất hữu cơ', color: '#e0f3ff', border: '#b3dfff' },
     '38': {name: 'Sản phẩm hoá học khác', color: '#fff3e0', border: '#ffcf9f' },
@@ -12,40 +12,91 @@
 
     
     
+function loadTable() {
+    datatable = $('#datatableItem').KTDatatable({
+        data: {
+            type: 'remote',
+            source: {
+                read: { url: '/AvlCer/GetAvlCer', method: 'POST' }
+            },
+            pageSize: 10,
+            serverPaging: true,
+            serverFiltering: true,
+            serverSorting: true,
+            saveState: false
+        },
+        sortable: true,
+        pagination: true,
+        columns: [
+            {
+                field: 'CAS',
+                title: 'CAS',
+                autoHide: false,
+                template: function (row) {
+                    if (!row.CAS) return '';
 
-    function getHSGroupInfo(hsCode) {
+                    const colors = ['#e0f3ff', '#e6ffe0', '#fff3e0', '#fde2e2', '#e0e7ff']; // bạn có thể thêm màu
+                    const borderColors = ['#b3dfff', '#a8e6a3', '#ffcf9f', '#f5a9a9', '#aab6ff'];
+
+                    return row.CAS.split(';').map((cas, i) => `
+                                                            <span class="badge-cas" style="background-color: ${colors[i % colors.length]}; border: 1px solid ${borderColors[i % borderColors.length]};">
+                                                                ${cas.trim()}
+                                                            </span>
+                                                        `).join(' ');
+                }
+            },
+            { field: 'Name', title: 'Tên hóa chất', textAlign: 'center', autoHide: true },
+            { field: 'CT', title: 'Công thức hóa học', textAlign: 'start', autoHide: false },
+            { field: 'LimitOfYear', title: 'kg/năm', textAlign: 'center', autoHide: false, width: 60 },
+            {
+                field: 'Note',
+                title: 'Trạng thái',
+                textAlign: 'center',
+                autoHide: false,
+                template: function (row) {
+                    const noteValue = row.Note || ''; // Lấy giá trị thực của cột "Note"
+
+                    let style // Default: xanh lá
+                    if (noteValue === 'GP đủ ĐK') {
+                        style = 'background-color: #e0f3ff; border: 1px solid #b3dfff;'
+                    } else if (noteValue === 'GP Hạn chế') {
+                        style = 'background-color: #e6ffe0; border: 1px solid #a8e6a3;'
+                    } else {
+                        style = 'background-color: ##e0e7ff; border: 1px solid #aab6ff;'
+                    }
+
+                    return `
+                    <span class="badge-cas" style="${style}">
+                        ${noteValue}
+                    </span>
+                    `;
+                }
+            },  
+            {
+                field: 'Actions',
+                title: 'Thao tác',
+                sortable: false,
+                autoHide: false,
+                textAlign: 'center',
+                width: 120,
+                template: row => `
+                                                            <a href="javascript:void(0);" class="btn btn-sm btn-clean btn-icon mr-2 edit-btn" title="Chỉnh sửa" data-id="${row.STT}">
+                                                                <i class="fas fa-edit text-primary"></i>
+                                                            </a>
+                                                            <a href="javascript:void(0);" class="btn btn-sm btn-clean btn-icon delete-btn" title="Xóa" data-id="${row.STT}">
+                                                                <i class="fas fa-trash-alt text-danger"></i>
+                                                            </a>`
+            }
+        ]
+    });
+}
+function getHSGroupInfo(hsCode) {
             if (!hsCode) return {name: 'Không xác định', color: '#eee', border: '#ccc' };
     const groupKey = hsCode.substring(0, 2);
     return hsGroups[groupKey] || {name: 'Khác', color: '#f0f0f0', border: '#bbb' };
         }
-
-
-    $(document).ready(function () {
-        loadTable();
-    setupExcelImport();
-
-            $('#btnAdd').click(() => {
-        $('#modalContainer').html(buildModal('create'));
-    $('#dynamicModal').modal('show');
-            });
-
-    $('#CASSearch').on('keyup', function () {
-        datatable.search($(this).val().toLowerCase(), 'CAS');
-            });
-
-    $('#generalSearch').on('keyup', function () {
-        datatable.search($(this).val().toLowerCase(), 'generalSearch');
-            });
-        });
-
-
-
-
-
-
-
-    function buildModal(mode = 'create', data = { }) {
-            const isEdit = mode === 'edit';
+function buildModal(mode = 'create', data = {}) {
+    const isEdit = mode === 'edit';
     const title = isEdit ? '🛠 Chỉnh sửa chất đăng ký' : '➕ Thêm chất cần đăng ký';
     const submitButton = isEdit ? 'Cập nhật' : 'Thêm mới';
 
@@ -87,7 +138,7 @@
             </div>
         </div>
     </div>`;
-        }
+}
 function generateInput(label, name, type, required, value = '', placeholder = '', icon = '') {
     const safeValue = (type === 'number' && isNaN(value)) ? '' : value ?? '';
 
@@ -110,56 +161,12 @@ function generateInput(label, name, type, required, value = '', placeholder = ''
         <div class="invalid-feedback">Vui lòng nhập ${label.replace(/<[^>]*>/g, '')}.</div>
     </div>`;
 }
-
-$(document).on('submit', '#dynamicForm', function (e) {
-    e.preventDefault();
-
-    const form = this;
-    if (!form.checkValidity()) {
-        $(form).addClass('was-validated');
-        return;
-    }
-
-    const formDataArray = $(this).serializeArray();
-    const isEdit = !!formDataArray.find(x => x.name === 'STT' && x.value);
-    const casValue = formDataArray.find(x => x.name === 'CAS')?.value?.trim();
-
-    if (!casValue) {
-        toastr.error("Mã CAS không được để trống");
-        return;
-    }
-
+function createAvlCer(formDataArray) {
     $.ajax({
-        url: '/AvlCer/GetAvlCerCas',
+        url: '/AvlCer/CreateAvlCer',
         type: 'POST',
-        data: { Cas: casValue },
+        data: $.param(formDataArray),
         success: function (res) {
-            if (res?.data) {
-                // CAS đã tồn tại → luôn chuyển sang chế độ chỉnh sửa
-                $('#dynamicModal').modal('hide');
-                setTimeout(() => {
-                    $('#modalContainer').html(buildModal('edit', res.data));
-                    $('#dynamicModal').modal('show');
-                    toastr.info("CAS đã tồn tại. Chuyển sang chỉnh sửa.");
-                }, 300);
-            } else {
-                // CAS chưa tồn tại
-                if (isEdit) {
-                    updateAvlCer(formDataArray);
-                } else {
-                    createAvlCer(formDataArray);
-                }
-            }
-        },
-        error: function () {
-            toastr.error("Không thể kiểm tra CAS.");
-        }
-    });
-
-});
-
-    function createAvlCer(formDataArray) {
-        $.post('/AvlCer/CreateAvlCer', $.param(formDataArray), function (res) {
             if (res.success) {
                 toastr.success('Thêm mới thành công');
                 $('#dynamicModal').modal('hide');
@@ -167,11 +174,18 @@ $(document).on('submit', '#dynamicForm', function (e) {
             } else {
                 toastr.error(res.message || 'Thêm thất bại');
             }
-        }).fail(() => toastr.error('Lỗi kết nối'));
-        }
-
-    function updateAvlCer(formDataArray) {
-        $.post('/AvlCer/UpdateAvlCer', $.param(formDataArray), function (res) {
+        },
+        error: function () {
+            toastr.error('Lỗi kết nối')
+        } 
+    });
+}
+function updateAvlCer(formDataArray) {
+    $.ajax({
+        url: '/AvlCer/UpdateAvlCer',
+        type: 'POST',
+        data: $.param(formDataArray),
+        success: function (res) {
             if (res.success) {
                 toastr.success('Cập nhật thành công');
                 $('#dynamicModal').modal('hide');
@@ -179,151 +193,12 @@ $(document).on('submit', '#dynamicForm', function (e) {
             } else {
                 toastr.error(res.message || 'Cập nhật thất bại');
             }
-        }).fail(() => toastr.error('Lỗi kết nối'));
-        }
-
-
-
-
-
-    function loadTable() {
-        datatable = $('#datatableItem').KTDatatable({
-            data: {
-                type: 'remote',
-                source: {
-                    read: { url: '/AvlCer/GetAvlCer', method: 'POST' }
-                },
-                pageSize: 10,
-                serverPaging: true,
-                serverFiltering: true,
-                serverSorting: true,
-                saveState: false
-            },
-            sortable: true,
-            pagination: true,
-            columns: [
-                {
-                    field: 'CAS',
-                    title: 'CAS',
-                    autoHide: false,
-                    template: function (row) {
-                        if (!row.CAS) return '';
-
-                        const colors = ['#e0f3ff', '#e6ffe0', '#fff3e0', '#fde2e2', '#e0e7ff']; // bạn có thể thêm màu
-                        const borderColors = ['#b3dfff', '#a8e6a3', '#ffcf9f', '#f5a9a9', '#aab6ff'];
-
-                        return row.CAS.split(';').map((cas, i) => `
-                                                            <span class="badge-cas" style="background-color: ${colors[i % colors.length]}; border: 1px solid ${borderColors[i % borderColors.length]};">
-                                                                ${cas.trim()}
-                                                            </span>
-                                                        `).join(' ');
-                    }
-                },
-                { field: 'Name', title: 'Tên hóa chất', textAlign: 'center', autoHide: true },
-                { field: 'CT', title: 'Công thức hóa học', textAlign: 'start', autoHide: false },
-                { field: 'LimitOfYear', title: 'kg/năm', textAlign: 'center', autoHide: false, width: 60 },
-                { field: 'Note', title: 'Ghi chú', textAlign: 'center' },
-                {
-                    field: 'Actions',
-                    title: 'Thao tác',
-                    sortable: false,
-                    autoHide: false,
-                    textAlign: 'center',
-                    width: 120,
-                    template: row => `
-                                                            <a href="javascript:void(0);" class="btn btn-sm btn-clean btn-icon mr-2 edit-btn" title="Chỉnh sửa" data-id="${row.STT}">
-                                                                <i class="fas fa-edit text-primary"></i>
-                                                            </a>
-                                                            <a href="javascript:void(0);" class="btn btn-sm btn-clean btn-icon delete-btn" title="Xóa" data-id="${row.STT}">
-                                                                <i class="fas fa-trash-alt text-danger"></i>
-                                                            </a>`
-                }
-            ]
-        });
-        }
-
-    $(document).on('click', '.edit-btn', function () {
-            const id = $(this).data('id');
-    $.post('/AvlCer/GetAvlCerId', {id}, function (res) {
-                if (res?.data) {
-        $('#modalContainer').html(buildModal('edit', res.data));
-    $('#dynamicModal').modal('show');
-                } else {
-        toastr.error("Không tìm thấy dữ liệu");
-                }
-            }).fail(() => toastr.error("Lỗi khi lấy dữ liệu"));
-        });
-
-$(document).on('click', '.delete-btn', function () {
-    const id = $(this).data('id');
-    if (!id) return;
-
-    Swal.fire({
-        title: 'Bạn có chắc chắn muốn xóa?',
-        html: '<p style="font-size: 16px;">Khi xóa, <strong>tất cả dữ liệu liên quan</strong> sẽ không còn.</p>',
-        showCancelButton: true,
-        confirmButtonColor: '#d33',
-        cancelButtonColor: '#3085d6',
-        confirmButtonText: 'Xóa',
-        cancelButtonText: 'Hủy'
-    }).then((result) => {
-        if (result.isConfirmed) {
-            $.ajax({
-                url: '/AvlCer/SoftDeleteAvlCer',
-                type: 'POST',
-                data: { id: id },
-                beforeSend: function () {
-                    Swal.fire({
-                        title: 'Đang xử lý...',
-                        text: 'Vui lòng đợi giây lát',
-                        allowOutsideClick: false,
-                        didOpen: () => Swal.showLoading()
-                    });
-                },
-                success: function (res) {
-                    Swal.close(); // Đóng loading
-
-                    if (res.success) {
-                        toastr.success('Xóa dữ liệu thành công');
-
-                        datatable.reload();
-                    } else {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Xóa thất bại',
-                            text: res.message || 'Không thể xóa dữ liệu.'
-                        });
-                    }
-                },
-                error: function () {
-                    Swal.close();
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Lỗi hệ thống',
-                        text: 'Không thể kết nối đến máy chủ.'
-                    });
-                }
-            });
+        },
+        error: function () {
+            toastr.error('Lỗi kết nối')
         }
     });
-});
-
-
-
-    function toggleCasErrors() {
-            const list = document.getElementById('casErrorList');
-    const icon = document.getElementById('toggleIcon');
-    if (list.style.display === 'none') {
-        list.style.display = 'block';
-    icon.classList.remove('fa-angle-down');
-    icon.classList.add('fa-angle-up');
-            } else {
-        list.style.display = 'none';
-    icon.classList.remove('fa-angle-up');
-    icon.classList.add('fa-angle-down');
-            }
-        }
-
+}
 function setupExcelImport() {
     $('#btnAddExcell').click(() => $('#fileExcelHidden').click());
 
@@ -354,10 +229,10 @@ function setupExcelImport() {
                 } else {
                     toastr.error("Lỗi: " + (res.message || 'Không rõ lỗi'));
                 }
-                $('#fileExcelHidden').val(''); // ✅ reset input file đúng cách
+                $('#fileExcelHidden').val('')
             },
             error: (xhr, status, error) => {
-                $('#fileExcelHidden').val(''); // ✅ reset input file đúng cách
+                $('#fileExcelHidden').val(''); 
 
                 toastr.error("Có lỗi xảy ra trong quá trình upload file.");
                 console.error("AJAX Error:", status, error);
@@ -365,8 +240,6 @@ function setupExcelImport() {
         });
     });
 }
-
-// ✅ Đặt bên ngoài để có thể tái sử dụng
 function showImportResult(result) {
     const casErrorCount = result.casErrors?.length || 0;
 
@@ -443,3 +316,160 @@ function showImportResult(result) {
         }
     });
 }
+function toggleCasErrors() {
+    const list = document.getElementById('casErrorList');
+    const icon = document.getElementById('toggleIcon');
+    if (list.style.display === 'none') {
+        list.style.display = 'block';
+        icon.classList.remove('fa-angle-down');
+        icon.classList.add('fa-angle-up');
+    } else {
+        list.style.display = 'none';
+        icon.classList.remove('fa-angle-up');
+        icon.classList.add('fa-angle-down');
+    }
+}
+
+
+$(document).ready(function () {
+        loadTable();
+    setupExcelImport();
+
+            $('#btnAdd').click(() => {
+        $('#modalContainer').html(buildModal('create'));
+    $('#dynamicModal').modal('show');
+            });
+
+    $('#CASSearch').on('keyup', function () {
+        datatable.search($(this).val().toLowerCase(), 'CAS');
+            });
+
+    $('#generalSearch').on('keyup', function () {
+        datatable.search($(this).val().toLowerCase(), 'generalSearch');
+            });
+        });
+$(document).on('submit', '#dynamicForm', function (e) {
+    e.preventDefault();
+
+    const form = this;
+    if (!form.checkValidity()) {
+        $(form).addClass('was-validated');
+        return;
+    }
+
+    const formDataArray = $(this).serializeArray();
+    const isEdit = !!formDataArray.find(x => x.name === 'STT' && x.value);
+    const casValue = formDataArray.find(x => x.name === 'CAS')?.value?.trim();
+
+    if (!casValue) {
+        toastr.error("Mã CAS không được để trống");
+        return;
+    }
+
+    $.ajax({
+        url: '/AvlCer/GetAvlCerCas',
+        type: 'POST',
+        data: { Cas: casValue },
+        success: function (res) {
+            if (res?.data) {
+                // CAS đã tồn tại → luôn chuyển sang chế độ chỉnh sửa
+                $('#dynamicModal').modal('hide');
+                setTimeout(() => {
+                    $('#modalContainer').html(buildModal('edit', res.data));
+                    $('#dynamicModal').modal('show');
+                    toastr.info("CAS đã tồn tại. Chuyển sang chỉnh sửa.");
+                }, 300);
+            } else {
+                // CAS chưa tồn tại
+                if (isEdit) {
+                    updateAvlCer(formDataArray);
+                } else {
+                    createAvlCer(formDataArray);
+                }
+            }
+        },
+        error: function () {
+            toastr.error("Không thể kiểm tra CAS.");
+        }
+    });
+
+});
+$(document).on('click', '.edit-btn', function () {
+            const id = $(this).data('id');
+    $.ajax({
+        url: '/AvlCer/GetAvlCerId',
+        type: 'POST',
+        data: { id },
+        success:function(res) {
+            if (res?.data) {
+                $('#modalContainer').html(buildModal('edit', res.data));
+                $('#dynamicModal').modal('show');
+            } else {
+                toastr.error("Không tìm thấy dữ liệu");
+            }
+
+        },
+        error: function () {
+            toastr.error("Lỗi khi lấy dữ liệu");
+        }
+    });
+})
+$(document).on('click', '.delete-btn', function () {
+    const id = $(this).data('id');
+    if (!id) return;
+
+    Swal.fire({
+        title: 'Bạn có chắc chắn muốn xóa?',
+        html: '<p style="font-size: 16px;">Khi xóa, <strong>tất cả dữ liệu liên quan</strong> sẽ không còn.</p>',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Xóa',
+        cancelButtonText: 'Hủy'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            $.ajax({
+                url: '/AvlCer/SoftDeleteAvlCer',
+                type: 'POST',
+                data: { id: id },
+                beforeSend: function () {
+                    Swal.fire({
+                        title: 'Đang xử lý...',
+                        text: 'Vui lòng đợi giây lát',
+                        allowOutsideClick: false,
+                        didOpen: () => Swal.showLoading()
+                    });
+                },
+                success: function (res) {
+                    Swal.close(); // Đóng loading
+
+                    if (res.success) {
+                        toastr.success('Xóa dữ liệu thành công');
+
+                        datatable.reload();
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Xóa thất bại',
+                            text: res.message || 'Không thể xóa dữ liệu.'
+                        });
+                    }
+                },
+                error: function () {
+                    Swal.close();
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Lỗi hệ thống',
+                        text: 'Không thể kết nối đến máy chủ.'
+                    });
+                }
+            });
+        }
+    });
+});
+
+
+
+
+
+
