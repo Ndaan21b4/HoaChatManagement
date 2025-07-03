@@ -75,7 +75,7 @@
             <!--</div>-->
             <!--end::Dropdown-->
             <!--begin::Button-->
-            <a href="/WarehouseManagement/WareHouse/Adds" class="btn btn-primary font-weight-bolder" name="addWareHouse">
+            <a onclick="$('#exampleModalSizeXL').modal('show')" class="btn btn-primary font-weight-bolder">
                 <span class="svg-icon svg-icon-md">
                     <i class="fa-solid fa-house-chimney-window"></i>
                 </span>Thêm
@@ -153,7 +153,15 @@
                     <div class="row align-items-center">
                         <div class="col-md-6 my-2 my-md-0">
                             <div class="input-icon">
-                                <input type="text" class="form-control" placeholder="Tìm kiếm..." id="searchDescription">
+                                <input type="text" class="form-control" placeholder="Tìm kiếm nhanh..." id="searchDescription">
+                                <span>
+                                    <i class="flaticon2-search-1 text-muted"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 my-2 my-md-0">
+                            <div class="input-icon">
+                                <input type="text" class="form-control" placeholder="Tên giấy tờ" id="kt_datatable_search_query" aria-describedby="basic-addon2" />
                                 <span>
                                     <i class="flaticon2-search-1 text-muted"></i>
                                 </span>
@@ -171,7 +179,7 @@
     </div>
 </div>
 
-<div class="modal fade" id="exampleModalSizeXL" tabindex="-1" role="dialog" aria-labelledby="staticBackdrop" aria-hidden="true">
+<div class="modal fade" id="exampleModalSizeXL" tabindex="-1" role="dialog" aria-labelledby="staticBackdrop" aria-hidden="true" data-backdrop="static" data-keyboard="false">
     <div class="modal-dialog modal-xl" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -343,7 +351,7 @@
                                                         <div class="col-lg-9 col-xl-6">
                                                             <div class="checkbox-inline">
                                                                 <label class="checkbox">
-                                                                    <input name="Status" type="checkbox" checked >
+                                                                    <input name="Status" type="checkbox" checked>
                                                                     <span></span>Trang thái sử dụng
                                                                 </label>
                                                             </div>
@@ -383,7 +391,7 @@
                                                             <div class="dropzone dropzone-multi" id="AttackFile">
                                                                 <div class="dropzone-panel mb-lg-0 mb-2">
                                                                     <a class="dropzone-select btn btn-light-primary font-weight-bold btn-sm dz-clickable">Đính kèm tệp</a>
-                                                                    <a class="dropzone-upload btn btn-light-primary font-weight-bold btn-sm">Tải tất cả</a>
+                                                                    @*<a class="dropzone-upload btn btn-light-primary font-weight-bold btn-sm">Tải tất cả</a>*@
                                                                     <a class="dropzone-remove-all btn btn-light-primary font-weight-bold btn-sm">Xóa tất cả</a>
                                                                 </div>
                                                                 <div class="dropzone-items">
@@ -435,7 +443,7 @@
                                                     </select>
                                                     <div class="fv-plugins-message-container"></div>
                                                 </div>
-                                            </div> 
+                                            </div>
                                             <div class="form-group row fv-plugins-icon-container has-success">
                                                 <label class="col-xl-3 col-lg-3 col-form-label">Thông báo qua</label>
                                                 <div class="col-lg-9 col-xl-6">
@@ -554,11 +562,11 @@
 
 <!--end::Card-->
 @section scripts{
+    <script src="~/assets/js/Legal/listLegal.js"></script>
     <script src="~/assets/js/Legal/addLegal.js"></script>
-    @*<script src="~/assets/js/Legal/listLegal.js"></script>*@
     <script>
+
        
-        $('#exampleModalSizeXL').modal('show')
         $('#listCatalog').addClass('menu-item-open');
         $('#itemNav').addClass('menu-item-active')
     </script>

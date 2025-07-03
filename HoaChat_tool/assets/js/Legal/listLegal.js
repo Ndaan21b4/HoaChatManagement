@@ -26,7 +26,7 @@ var Initialize = function () {
                 type: 'remote',
                 source: {
                     read: {
-                        url: '/Item/ShowList',
+                        url: '/Legal/ShowList',
                     },
                 },
                 pageSize: 10,
@@ -74,37 +74,73 @@ var Initialize = function () {
 
             // columns definition
             columns: [{
-                field: 'No_',
-                title: 'Mã',
+                field: 'Name',
+                title: 'Tên giấy tờ',
                 sortable: true,
                 width: 100,
                 autoHide: false,
             }, {
-                field: 'No__2',
-                title: 'Mã số CAS',
+                field: 'Effect',
+                title: 'hiệu lực',
+                autoHide: true,
+                template: function (row) {
+                    var formattedDate = convertDate(row.Effect)
+
+                    return `<div class="font-weight-bolder text-success mb-0">${formattedDate}</div>`;  // Example output: '10/08/2024'
+                },
+            }, {
+                field: 'Status',
+                title: 'Trạng thái',
                 width: 100,
                 autoHide: false,
                 template: function (row) {
+                    var status = row.Status ? "Đang sử dụng" : "Không còn sử dụng";
+                    var color = row.Status ? "text-success" : "text-danger";
                     var output = '';
-                    output += '<div style="cursor:pointer" class="font-weight-bolder text-primary mb-0">' + row.No__2 + '</div>';
+                    output += '<div style="cursor:pointer" class="font-weight-bolder ' + color + ' mb-0">' + status + '</div>';
 
                     return output;
                 },
             }, {
-                field: 'Inventory',
-                title: 'Tồn kho',
-                width: 70,
+                field: 'han',
+                title: 'Thời hạn',
+                width: 100,
                 autoHide: false,
-            }, {
-                field: 'Base_Unit_of_Measure',
-                title: 'Đơn vị tính cơ bản',
-            }, {
-                field: 'Unit_Price',
-                title: 'Đơn giá',
-            }, {
-                field: 'Description_2',
-                title: 'Mô tả hóa chất',
+                sortable: false,
+                template: function (row) {
+                    var dateNow = getToday_ddmmyyyy();
+                    var effect = convertDate(row.Effect);
+                    var han = daysBetween(dateNow, effect)
+                    var color = dateNow > effect ? "text-danger" : "text-primary"
+                    var output = '';
+                    output += '<div style="cursor:pointer" class="font-weight-bolder ' + color + ' mb-0">' + (color == "text-danger" ? "Quá hạn" : "Còn") + ' ' + han + ' ngày</div>';
 
+                    return output;
+                },
+            }, {
+                field: 'Place_of_issue',
+                title: 'Nơi cấp',
+                width: 100,
+                autoHide: false,
+                template: function (row) {
+                    var output = '';
+                    output += '<div style="cursor:pointer" class="font-weight-bolder text-primary mb-0">' + row.Place_of_issue + '</div>';
+
+                    return output;
+                },
+            }, {
+                field: 'Manager',
+                width: 150,
+                title: 'Người quản lý',
+                autoHide: true,
+            }, {
+                field: 'OriginalPath',
+                title: 'Bản lưu gốc',
+                autoHide: true,
+            }, {
+                field: 'CopyPath',
+                title: 'Bản sao lưu',
+                autoHide: true,
             }, {
                 field: 'Actions',
                 title: "Hành động",
@@ -113,7 +149,10 @@ var Initialize = function () {
                 autoHide: false,
                 template: function (data) {
                     return '\
-	                        <a href="/WareHouse/Edits/'+ data.Id + '" class="btn btn-sm btn-clean btn-icon mr-2" title="' + resources.edit + '">\
+                             <a href="'+ data.AttackFile +'.zip" class="btn btn-sm btn-clean btn-icon mr-2" title="Tải giấy tờ">\
+	                           <i class="icon-xl la la-file-download"></i>\
+	                        </a>\
+	                        <a href="/WareHouse/Edits/'+ data.Id + '" class="btn btn-sm btn-clean btn-icon mr-2" title="">\
 	                            <span class="svg-icon svg-icon-md">\
 	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">\
 	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">\
@@ -124,7 +163,7 @@ var Initialize = function () {
 	                                </svg>\
 	                            </span>\
 	                        </a>\
-	                        <a name="deleteWarehouse" id="delete' + data.Id + '" class="btn btn-sm btn-clean btn-icon" title="' + resources.delete + '">\
+	                        <a name="delete" id="delete' + data.ID + '" class="btn btn-sm btn-clean btn-icon" title="">\
 	                            <span class="svg-icon svg-icon-md">\
 	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">\
 	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">\
@@ -138,92 +177,123 @@ var Initialize = function () {
 	                    ';
                 },
             }, {
-                field: 'Last_Date_Modified',
-                title: 'Ngày chỉnh sửa cuối',
+                field: 'CreateDate',
+                title: 'Ngày tạo',
                 autoHide: true,
                 template: function (row) {
-                    // Assuming the date comes in the format: /Date(1728361938197)/
-                    var dateStr = row.Last_Date_Modified;
-                    // Extract the timestamp from /Date(XXXXXX)/
-                    var timestamp = parseInt(dateStr.replace('/Date(', '').replace(')/', ''), 10);
-
-                    // Create a new Date object from the timestamp
-                    var date = new Date(timestamp);
-
-                    // Format the date (e.g., 'MM/DD/YYYY')
-                    var formattedDate = date.toLocaleDateString('en-GB', {
-                        year: 'numeric',
-                        month: '2-digit',
-                        day: '2-digit',
-                    });
+                    var formattedDate = convertDate(row.CreateDate)
 
                     return `<div class="font-weight-bolder text-success mb-0">${formattedDate}</div>`;  // Example output: '10/08/2024'
                 },
             },
             {
-                field: 'Description',
-                title: 'Mô tả',
-                width: 100,
+                field: 'CreateBy',
+                title: 'Người tạo',
+                autoHide: true,
+            }, {
+                field: 'ModifyDate',
+                title: 'Ngày sửa',
+                autoHide: true,
+                template: function (row) {
+                    var formattedDate = convertDate(row.ModifyDate)
+
+                    return `<div class="font-weight-bolder text-success mb-0">${formattedDate}</div>`;  // Example output: '10/08/2024'
+                },
+            },
+            {
+                field: 'ModifyBy',
+                title: 'Người sửa',
                 autoHide: true,
             },
             {
-                field: 'Search_Description',
-                title: 'Mô tả tìm kiếm',
+                field: 'Notification_period_value',
+                title: 'Giá trị thông báo',
+                autoHide: true,
+            },
+            {
+                field: 'Notification_period_unit',
+                title: 'Đơn vị thông báo',
+                autoHide: true,
+            },
+            {
+                field: 'Communication',
+                title: 'Loại thông báo',
                 autoHide: true,
             }],
         });
 
-
-        $(document).on('change', '#warehouseSelect', function () {
-            var warehouse = document.getElementById('select2-warehouse_select2-container').textContent
-            if (warehouse == "Tất cả")
-                warehouse = "";
-            datatable.search(warehouse, 'locationCode');
-        });
-
-        $(document).on('change', '#routingSelect', function () {
-            var routing = document.getElementById('select2-routing_select2-container').textContent
-            if (routing == "Tất cả")
-                routing = "";
-            datatable.search(routing, 'Routing_No_');
-        });
-
-
         $('#kt_datatable_search_query').keyup(function (e) {
-            datatable.search($(this).val(), 'No__2');
+            datatable.search($(this).val(), 'Name');
         });
 
         $('#searchDescription').keyup(function (e) {
             datatable.search($(this).val(), 'Search_Description');
         });
-
-        $("#last_datetimepicker").on("change", function () {
-            var lastDateTime = $("#last_datetimepicker").val();
-            if (lastDateTime != "") {
-                lastDateTime = FormatDateRequest(lastDateTime)
-            }
-            datatable.search(lastDateTime, 'Last_Date_Modified');
+        $(document).on('click', '[name="delete"]', function (e) {
+            var id = $(this).attr('id').substring(6);
+            Swal.fire({
+                title: 'Bạn có chắc chắn muốn xóa?',
+                text: "Bạn sẽ không thể khôi phục lại dữ liệu này!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Có, xóa nó!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: '/Legal/Delete/' + id,
+                        type: 'POST',
+                        success: function (response) {
+                            if (response.code == 200) {
+                                toastr.success(response.msg);
+                                datatable.reload();
+                            } else {
+                                toastr.error(response.msg);
+                            }
+                        },
+                        error: function () {
+                            toastr.error('Đã xảy ra lỗi khi xóa dữ liệu.');
+                        }
+                    });
+                }
+            });
         })
+        function convertDate(dateStr) {
+            // Assuming the date comes in the format: /Date(1728361938197)/
+            // Extract the timestamp from /Date(XXXXXX)/
+            var timestamp = parseInt(dateStr.replace('/Date(', '').replace(')/', ''), 10);
 
+            // Create a new Date object from the timestamp
+            var date = new Date(timestamp);
 
-        function FormatDateRequest(date) {
-            const [day, month, year] = date.split('-').map(Number); // Convert to numbers
-            date = new Date(year, month - 1, day + 1); // Create a Date object (month is 0-based)
-
-            date = date.toISOString().split('T')[0];
-            return date;
+            // Format the date (e.g., 'MM/DD/YYYY')
+            var formattedDate = date.toLocaleDateString('en-GB', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+            });
+            return formattedDate;
         }
 
-        function parseJsonDate(jsonDate) {
-            const timestamp = jsonDate.match(/\d+/)[0];
+        function getToday_ddmmyyyy() {
+            const today = new Date();
+            const dd = String(today.getDate()).padStart(2, '0');
+            const mm = String(today.getMonth() + 1).padStart(2, '0'); // Tháng bắt đầu từ 0
+            const yyyy = today.getFullYear();
+            return `${dd}/${mm}/${yyyy}`;
+        }
+        function daysBetween(date1Str, date2Str) {
+            const [d1, m1, y1] = date1Str.split('/').map(Number);
+            const [d2, m2, y2] = date2Str.split('/').map(Number);
 
+            const date1 = new Date(y1, m1 - 1, d1); // Tháng tính từ 0
+            const date2 = new Date(y2, m2 - 1, d2);
 
-            const date = new Date(parseInt(timestamp));
+            const diffTime = Math.abs(date2 - date1);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
-
-            const formattedDate = date.getDate() + '/' + (date.getMonth() + 1) + '/' + date.getFullYear();
-
-            return formattedDate;
+            return diffDays;
         }
 
     };

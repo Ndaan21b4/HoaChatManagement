@@ -24,11 +24,14 @@ namespace HoaChat_tool.Models
             public string No_ { get; set; }
             public string No__2 { get; set; }
             public string No__3 { get; set; }
+            public string CAS { get; set; }
+            public string generalSearch { get; set; }
             public string Description { get; set; }
             public string Description_2 { get; set; }
             public string Search_Description { get; set; }
             public decimal Inventory { get; set; }
             public string Full_description { get; set; }
+            public string Name { get; set; }
             public string Production_BOM_No_ { get; set; }
             public string Routing_No_ { get; set; }
             public string Base_Unit_of_Measure { get; set; }
