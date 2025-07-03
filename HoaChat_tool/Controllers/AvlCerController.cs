@@ -182,7 +182,7 @@ namespace HoaChat_tool.Controllers
                 //    return Json(new { success = false, message = casCheck }, JsonRequestBehavior.AllowGet);
                 //}
                 // Kiểm tra trùng mã CAS (so sánh chính xác)
-                var DuplicateCas = db.GPDDKs.FirstOrDefault(p => p.CAS.Trim() == CAS.Trim());
+                var DuplicateCas = db.AVAILABLECERs.FirstOrDefault(p => p.CAS.Trim() == CAS.Trim());
                 if (DuplicateCas != null)
                 {
                     return Json(new { success = false, status = 0, message = "Mã CAS đã tồn tại trong hệ thống." }, JsonRequestBehavior.AllowGet);
