@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace HoaChat_tool.Models
+namespace PMS.Models
 {
-    public class UserInfo
-    {
+	public class UserInfo
+	{
         public class UserDetail
         {
             public string user { get; set; }

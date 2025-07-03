@@ -7,7 +7,7 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
-using static HoaChat_tool.Models.UserInfo;
+using static PMS.Models.UserInfo;
 
 namespace HoaChat_tool.Controllers
 {

@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-    <Schema Namespace="HoaChat_ToolModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+      <Schema Namespace="HoaChat_ToolModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="AVAILABLECER">
           <Key>
             <PropertyRef Name="STT" />
@@ -15,7 +15,6 @@
           <Property Name="CT" Type="nvarchar" MaxLength="255" />
           <Property Name="LimitOfYear" Type="int" />
           <Property Name="Note" Type="nvarchar" MaxLength="255" />
-          <Property Name="Status" Type="nvarchar" MaxLength="255" />
         </EntityType>
         <EntityType Name="GPDDK">
           <Key>
@@ -30,7 +29,6 @@
           <Property Name="Precursor" Type="nvarchar" MaxLength="255" />
           <Property Name="LimitOfYear" Type="int" />
           <Property Name="Note" Type="nvarchar" MaxLength="255" />
-          <Property Name="Status" Type="nvarchar" MaxLength="255" />
         </EntityType>
         <EntityType Name="GPHC">
           <Key>
@@ -44,7 +42,6 @@
           <Property Name="CT" Type="nvarchar" MaxLength="255" />
           <Property Name="LimitOfYear" Type="int" />
           <Property Name="Note" Type="nvarchar" MaxLength="255" />
-          <Property Name="Status" Type="nvarchar" MaxLength="255" />
         </EntityType>
         <EntityType Name="Legal_documents">
           <Key>
@@ -73,7 +70,8 @@
           <EntitySet Name="GPHC" EntityType="Self.GPHC" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Legal_documents" EntityType="Self.Legal_documents" Schema="dbo" store:Type="Tables" />
         </EntityContainer>
-      </Schema></edmx:StorageModels>
+      </Schema>
+    </edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="HoaChat_ToolModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -87,7 +85,6 @@
           <Property Name="CT" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
           <Property Name="LimitOfYear" Type="Int32" />
           <Property Name="Note" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="Status" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="GPDDK">
           <Key>
@@ -102,7 +99,6 @@
           <Property Name="Precursor" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
           <Property Name="LimitOfYear" Type="Int32" />
           <Property Name="Note" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="Status" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="GPHC">
           <Key>
@@ -116,14 +112,7 @@
           <Property Name="CT" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
           <Property Name="LimitOfYear" Type="Int32" />
           <Property Name="Note" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="Status" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
         </EntityType>
-        <EntityContainer Name="HoaChatEntities" annotation:LazyLoadingEnabled="true">
-          <EntitySet Name="AVAILABLECERs" EntityType="Self.AVAILABLECER" />
-          <EntitySet Name="GPDDKs" EntityType="Self.GPDDK" />
-          <EntitySet Name="GPHCs" EntityType="Self.GPHC" />
-          <EntitySet Name="Legal_documents" EntityType="HoaChat_ToolModel.Legal_documents" />
-        </EntityContainer>
         <EntityType Name="Legal_documents">
           <Key>
             <PropertyRef Name="ID" />
@@ -145,6 +134,12 @@
           <Property Name="Notification_period_unit" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
           <Property Name="Communication" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
         </EntityType>
+        <EntityContainer Name="HoaChatEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="AVAILABLECERs" EntityType="Self.AVAILABLECER" />
+          <EntitySet Name="GPDDKs" EntityType="Self.GPDDK" />
+          <EntitySet Name="GPHCs" EntityType="Self.GPHC" />
+          <EntitySet Name="Legal_documents" EntityType="Self.Legal_documents" />
+        </EntityContainer>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -160,7 +155,6 @@
                 <ScalarProperty Name="CT" ColumnName="CT" />
                 <ScalarProperty Name="LimitOfYear" ColumnName="LimitOfYear" />
                 <ScalarProperty Name="Note" ColumnName="Note" />
-                <ScalarProperty Name="Status" ColumnName="Status" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -176,7 +170,6 @@
                 <ScalarProperty Name="Precursor" ColumnName="Precursor" />
                 <ScalarProperty Name="LimitOfYear" ColumnName="LimitOfYear" />
                 <ScalarProperty Name="Note" ColumnName="Note" />
-                <ScalarProperty Name="Status" ColumnName="Status" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -191,29 +184,28 @@
                 <ScalarProperty Name="CT" ColumnName="CT" />
                 <ScalarProperty Name="LimitOfYear" ColumnName="LimitOfYear" />
                 <ScalarProperty Name="Note" ColumnName="Note" />
-                <ScalarProperty Name="Status" ColumnName="Status" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Legal_documents">
             <EntityTypeMapping TypeName="HoaChat_ToolModel.Legal_documents">
               <MappingFragment StoreEntitySet="Legal_documents">
-                <ScalarProperty Name="Communication" ColumnName="Communication" />
-                <ScalarProperty Name="Notification_period_unit" ColumnName="Notification_period_unit" />
-                <ScalarProperty Name="Notification_period_value" ColumnName="Notification_period_value" />
-                <ScalarProperty Name="Status" ColumnName="Status" />
-                <ScalarProperty Name="ModifyBy" ColumnName="ModifyBy" />
-                <ScalarProperty Name="ModifyDate" ColumnName="ModifyDate" />
-                <ScalarProperty Name="CreateBy" ColumnName="CreateBy" />
-                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
-                <ScalarProperty Name="AttackFile" ColumnName="AttackFile" />
-                <ScalarProperty Name="CopyPath" ColumnName="CopyPath" />
-                <ScalarProperty Name="OriginalPath" ColumnName="OriginalPath" />
-                <ScalarProperty Name="Manager" ColumnName="Manager" />
-                <ScalarProperty Name="Place_of_issue" ColumnName="Place_of_issue" />
-                <ScalarProperty Name="Effect" ColumnName="Effect" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Effect" ColumnName="Effect" />
+                <ScalarProperty Name="Place_of_issue" ColumnName="Place_of_issue" />
+                <ScalarProperty Name="Manager" ColumnName="Manager" />
+                <ScalarProperty Name="OriginalPath" ColumnName="OriginalPath" />
+                <ScalarProperty Name="CopyPath" ColumnName="CopyPath" />
+                <ScalarProperty Name="AttackFile" ColumnName="AttackFile" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="CreateBy" ColumnName="CreateBy" />
+                <ScalarProperty Name="ModifyDate" ColumnName="ModifyDate" />
+                <ScalarProperty Name="ModifyBy" ColumnName="ModifyBy" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Notification_period_value" ColumnName="Notification_period_value" />
+                <ScalarProperty Name="Notification_period_unit" ColumnName="Notification_period_unit" />
+                <ScalarProperty Name="Communication" ColumnName="Communication" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

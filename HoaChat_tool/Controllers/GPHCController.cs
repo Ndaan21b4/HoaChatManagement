@@ -6,7 +6,7 @@ using PMS.Models;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using static PMS.Models.ItemData;
+using static HoaChat_tool.Models.ItemData;
 using System.Data;
 using Newtonsoft.Json;
 using OfficeOpenXml;
@@ -21,7 +21,7 @@ namespace HoaChat_tool.Controllers
     public class GPHCController : Controller
     {
 
-        private readonly HoaChat_ToolEntities db = new HoaChat_ToolEntities();
+        private readonly HoaChatEntities db = new HoaChatEntities();
 
         // GET: GPHC
         public ActionResult ShowList()

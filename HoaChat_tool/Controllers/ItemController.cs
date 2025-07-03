@@ -4,7 +4,6 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using HoaChat_tool.Models;
-using PMS.Models;
 using System.Data.Entity;
 using System.Linq.Dynamic.Core;
 

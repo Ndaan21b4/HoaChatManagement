@@ -6,7 +6,6 @@ using PMS.Models;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using static PMS.Models.ItemData;
 using System.Data;
 using Newtonsoft.Json;
 using OfficeOpenXml;
@@ -15,13 +14,14 @@ using System.Globalization;
 using System.Reflection;
 using System.Text;
 using System.Diagnostics;
+using static HoaChat_tool.Models.ItemData;
 
 namespace HoaChat_tool.Controllers
 {
     public class AvlCerController : Controller
     {
 
-        private readonly HoaChat_ToolEntities db = new HoaChat_ToolEntities();
+        private readonly HoaChatEntities db = new HoaChatEntities();
 
         // GET: AvlCer
         public ActionResult ShowList()
