@@ -153,7 +153,7 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Models\AVAILABLECER.cs">
-      <DependentUpon>Model1.tt</DependentUpon>
+      <DependentUpon>HoaChat_ToolEntities.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Bom_Line.cs">
       <DependentUpon>Model1.tt</DependentUpon>
@@ -180,10 +180,10 @@
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\GPDDK.cs">
-      <DependentUpon>Model1.tt</DependentUpon>
+      <DependentUpon>HoaChat_ToolEntities.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\GPHC.cs">
-      <DependentUpon>Model1.tt</DependentUpon>
+      <DependentUpon>HoaChat_ToolEntities.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\HAPHAN_GOLIVE_Dimension.cs">
       <DependentUpon>Model1.tt</DependentUpon>
@@ -224,12 +224,30 @@
     <Compile Include="Models\HAPHAN_GOLIVE_Unit_of_Measure.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\HoaChat_ToolEntities.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>HoaChat_ToolEntities.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\HoaChat_ToolEntities.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>HoaChat_ToolEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\HoaChat_ToolEntities.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>HoaChat_ToolEntities.edmx</DependentUpon>
+    </Compile>
     <Compile Include="Models\ItemData.cs" />
     <Compile Include="Models\Items_Remaining_Quantity.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Item_Unit_of_Measure.cs">
       <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Legal_documents.cs">
+      <DependentUpon>HoaChat_ToolEntities.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\LSX_Notify.cs">
       <DependentUpon>Model1.tt</DependentUpon>
@@ -308,6 +326,9 @@
     </Compile>
     <Compile Include="Models\Status.cs">
       <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\sysdiagram.cs">
+      <DependentUpon>HoaChat_ToolEntities.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Unit_of_Measure.cs">
       <DependentUpon>Model1.tt</DependentUpon>
@@ -1837,6 +1858,16 @@
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
+    <Content Include="Models\HoaChat_ToolEntities.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>HoaChat_ToolEntities.edmx</DependentUpon>
+      <LastGenOutput>HoaChat_ToolEntities.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\HoaChat_ToolEntities.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>HoaChat_ToolEntities.edmx</DependentUpon>
+      <LastGenOutput>HoaChat_ToolEntities.cs</LastGenOutput>
+    </Content>
     <Content Include="Models\Model1.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>Model1.edmx</DependentUpon>
@@ -1911,6 +1942,13 @@
     </EntityDeploy>
     <Content Include="Models\Model1.edmx.diagram">
       <DependentUpon>Model1.edmx</DependentUpon>
+    </Content>
+    <EntityDeploy Include="Models\HoaChat_ToolEntities.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>HoaChat_ToolEntities.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\HoaChat_ToolEntities.edmx.diagram">
+      <DependentUpon>HoaChat_ToolEntities.edmx</DependentUpon>
     </Content>
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
