@@ -215,6 +215,7 @@
     <Compile Include="App_Start\BundleConfig2.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\AccessPermissionController.cs" />
     <Compile Include="Controllers\AuthenticationController.cs" />
     <Compile Include="Controllers\BaseController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
@@ -374,6 +375,7 @@
     <Compile Include="Startup.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="assets\css\access_permission\access_permission.css" />
     <Content Include="assets\css\borrow_list.css" />
     <Content Include="assets\css\fullcalendar.bundle.css" />
     <Content Include="assets\css\layout.custom.css" />
@@ -391,6 +393,7 @@
     <Content Include="assets\css\themes\layout\header\base\light.css" />
     <Content Include="assets\css\themes\layout\header\menu\dark.css" />
     <Content Include="assets\css\themes\layout\header\menu\light.css" />
+    <Content Include="assets\js\AccessPermission\access_permision.js" />
     <Content Include="assets\js\Auth\login.js" />
     <Content Include="assets\js\Item\item.js" />
     <Content Include="assets\js\Legal\addLegal.js" />
@@ -1949,6 +1952,7 @@
     <Content Include="Models\Model1.edmx.diagram">
       <DependentUpon>Model1.edmx</DependentUpon>
     </Content>
+    <Content Include="Configs\permission.json" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
@@ -1979,6 +1983,7 @@
     <Content Include="Views\Item\Index.cshtml" />
     <Content Include="Views\Legal\Index.cshtml" />
     <Content Include="Views\Authentication\Login.cshtml" />
+    <Content Include="Views\AccessPermission\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

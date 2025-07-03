@@ -8,7 +8,8 @@ using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
 using static HoaChat_tool.Models.UserInfo;
-
+using System.IO;
+using Newtonsoft.Json.Linq;
 namespace HoaChat_tool.Controllers
 {
     public class AuthenticationController : Controller
@@ -28,6 +29,7 @@ namespace HoaChat_tool.Controllers
             {
                 string apiLoginUser = $"http://office.haphan.com/account/loginapi?username={username}&password={password}"; // Thay URL API của bạn vào đây
                 HttpResponseMessage response = await _httpClient.GetAsync(apiLoginUser);
+
                 if (response.IsSuccessStatusCode)
                 {
                     string jsonData = await response.Content.ReadAsStringAsync();
@@ -39,8 +41,8 @@ namespace HoaChat_tool.Controllers
                     }
                     var getUsers = apiResponse.data;
                     var acceptRoles = new List<string> { "Admin", "Manager", "Staff" };
-                    if ((getUsers.departmentId == 6 || getUsers.departmentId == 11 || getUsers.departmentId == 19 || getUsers.departmentId == 32)
-                                && (getUsers.roles.Any(x => acceptRoles.Contains(x.roleName))))
+                    string checkPermission = CheckPermission(getUsers);
+                    if (checkPermission == "OK")
                     {
                         Session["User"] = getUsers;
                         Session["Name"] = getUsers.fullName;
@@ -57,7 +59,7 @@ namespace HoaChat_tool.Controllers
                     }
                     else
                     {
-                        return Json(new { code = 500, message = "Bạn không có quyền đăng nhập vào hệ thống" });
+                        return Json(new { code = 500, message = checkPermission });
                     }
                 }
                 else
@@ -69,6 +71,49 @@ namespace HoaChat_tool.Controllers
             catch (Exception ex)
             {
                 return Json(new { code = 500, message = "Có lỗi xảy ra: " + ex.Message });
+            }
+        }
+
+        public string CheckPermission(UserDetail user)
+        {
+            string relativePath = @"Configs\permission.json";
+            string fullPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, relativePath);
+
+            // Step 1: Ensure file exists
+            if (!System.IO.File.Exists(fullPath))
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(fullPath)); // Create folder if missing
+                System.IO.File.WriteAllText(fullPath, "[]"); // Write empty array
+            }
+
+            // Step 2: Read the content and parse it as a List of Department objects
+            string content = System.IO.File.ReadAllText(fullPath);
+
+            // If your file is valid JSON array of objects, this is safe
+            var departments = JsonConvert.DeserializeObject<List<Department>>(content);
+            Department dept = departments.FirstOrDefault(d => d.departmentId == user.departmentId);
+
+            if(dept == null)
+            {
+                return "Lỗi không tìm thấy phòng ban\nHãy liên hệ Admin để khắc phục!";
+            }
+            else
+            {
+                List<Role> roles = dept.roles;
+                List<RoleDetail> userRole = user.roles;
+                Role role = new Role();
+                foreach(var item in userRole)
+                {
+                    role = roles.FirstOrDefault(r => r.roleId == item.roleId);
+                    if (role != null)
+                    {
+                        if (role.status == true)
+                            return "OK";
+                        else return "Tài khoản không có quyền truy cập trang web!";
+                    }
+                }
+
+                return "Lỗi không tìm thấy chức vụ\nHãy liên hệ Admin để khắc phục!";
             }
         }
 
@@ -85,6 +130,7 @@ namespace HoaChat_tool.Controllers
                 return Json(new { code = 500, message = "Có lỗi xảy ra: " + ex.Message });
             }
         }
+
         public class LoginRequest
         {
             public string __RequestVerificationToken { get; set; }
@@ -159,6 +205,20 @@ namespace HoaChat_tool.Controllers
             {
                 return Json(new { code = 500, msg = "Lỗi: " + ex.Message }, JsonRequestBehavior.AllowGet);
             }
+        }
+        public class Role
+        {
+            public int roleId { get; set; }
+            public string roleName { get; set; }
+            public string roleDes { get; set; }
+            public bool status { get; set; }
+        }
+
+        public class Department
+        {
+            public int departmentId { get; set; }
+            public string departmentName { get; set; }
+            public List<Role> roles { get; set; }
         }
     }
 }

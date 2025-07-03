@@ -1,0 +1,28 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/assets/css/access_permission/access_permission.css" rel="stylesheet" />
+
+<div class="card card-custom">
+    <div class="card-header">
+        <h3 class="card-title">Phân quyền truy cập</h3>
+    </div>
+    <div class="card-body">
+        <div class="form-group col-lg-6">
+            <div class="input-icon">
+                <input id="searchDepartment" type="text" class="form-control" placeholder="Tìm kiếm phòng ban" />
+                <span><i class="flaticon2-search-1 icon-md"></i></span>
+            </div>           
+        </div>
+        <div id="kt_tree_3" class="tree-demo">
+        </div>
+    </div>
+    
+</div>
+
+@section scripts{
+    <script src="~/assets/js/AccessPermission/access_permision.js"></script>
+    }
+

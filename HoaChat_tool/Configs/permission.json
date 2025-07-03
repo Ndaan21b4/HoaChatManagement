@@ -1,0 +1,506 @@
+[
+  {
+    "departmentId": 4,
+    "departmentName": "KINH DOANH HÓA CHẤT END USER",
+    "roles": [
+      {
+        "roleId": 1,
+        "roleName": "Admin",
+        "roleDes": "Quản trị viên",
+        "status": false
+      },
+      {
+        "roleId": 3,
+        "roleName": "Manager",
+        "roleDes": "Trưởng phòng",
+        "status": false
+      },
+      {
+        "roleId": 4,
+        "roleName": "Staff",
+        "roleDes": "Nhân viên",
+        "status": false
+      }
+    ]
+  },
+  {
+    "departmentId": 6,
+    "departmentName": "SALES ADMIN",
+    "roles": [
+      {
+        "roleId": 2,
+        "roleName": "BillManager",
+        "roleDes": "Quản trị đơn",
+        "status": false
+      },
+      {
+        "roleId": 3,
+        "roleName": "Manager",
+        "roleDes": "Trưởng phòng",
+        "status": false
+      },
+      {
+        "roleId": 4,
+        "roleName": "Staff",
+        "roleDes": "Nhân viên",
+        "status": false
+      }
+    ]
+  },
+  {
+    "departmentId": 7,
+    "departmentName": "CUNG ỨNG - XUẤT NHẬP KHẨU",
+    "roles": [
+      {
+        "roleId": 2,
+        "roleName": "BillManager",
+        "roleDes": "Quản trị đơn",
+        "status": false
+      },
+      {
+        "roleId": 3,
+        "roleName": "Manager",
+        "roleDes": "Trưởng phòng",
+        "status": false
+      },
+      {
+        "roleId": 4,
+        "roleName": "Staff",
+        "roleDes": "Nhân viên",
+        "status": false
+      }
+    ]
+  },
+  {
+    "departmentId": 8,
+    "departmentName": "KỸ THUẬT",
+    "roles": [
+      {
+        "roleId": 3,
+        "roleName": "Manager",
+        "roleDes": "Trưởng phòng",
+        "status": false
+      },
+      {
+        "roleId": 4,
+        "roleName": "Staff",
+        "roleDes": "Nhân viên",
+        "status": false
+      },
+      {
+        "roleId": 9,
+        "roleName": "DeputyManager",
+        "roleDes": "Phó phòng",
+        "status": false
+      }
+    ]
+  },
+  {
+    "departmentId": 9,
+    "departmentName": "VĂN PHÒNG HÀ NỘI",
+    "roles": [
+      {
+        "roleId": 4,
+        "roleName": "Staff",
+        "roleDes": "Nhân viên",
+        "status": false
+      }
+    ]
+  },
+  {
+    "departmentId": 10,
+    "departmentName": "HÀNH CHÍNH NHÂN SỰ",
+    "roles": [
+      {
+        "roleId": 1,
+        "roleName": "Admin",
+        "roleDes": "Quản trị viên",
+        "status": false
+      },
+      {
+        "roleId": 2,
+        "roleName": "BillManager",
+        "roleDes": "Quản trị đơn",
+        "status": false
+      },
+      {
+        "roleId": 3,
+        "roleName": "Manager",
+        "roleDes": "Trưởng phòng",
+        "status": false
+      },
+      {
+        "roleId": 4,
+        "roleName": "Staff",
+        "roleDes": "Nhân viên",
+        "status": false
+      }
+    ]
+  },
+  {
+    "departmentId": 11,
+    "departmentName": "BỘ PHẬN KHO XƯỞNG",
+    "roles": [
+      {
+        "roleId": 3,
+        "roleName": "Manager",
+        "roleDes": "Trưởng phòng",
+        "status": false
+      },
+      {
+        "roleId": 4,
+        "roleName": "Staff",
+        "roleDes": "Nhân viên",
+        "status": false
+      }
+    ]
+  },
+  {
+    "departmentId": 12,
+    "departmentName": "KẾ TOÁN HP",
+    "roles": [
+      {
+        "roleId": 1,
+        "roleName": "Admin",
+        "roleDes": "Quản trị viên",
+        "status": false
+      },
+      {
+        "roleId": 2,
+        "roleName": "BillManager",
+        "roleDes": "Quản trị đơn",
+        "status": false
+      },
+      {
+        "roleId": 3,
+        "roleName": "Manager",
+        "roleDes": "Trưởng phòng",
+        "status": false
+      },
+      {
+        "roleId": 4,
+        "roleName": "Staff",
+        "roleDes": "Nhân viên",
+        "status": false
+      }
+    ]
+  },
+  {
+    "departmentId": 13,
+    "departmentName": "KHO VP HCM",
+    "roles": [
+      {
+        "roleId": 4,
+        "roleName": "Staff",
+        "roleDes": "Nhân viên",
+        "status": false
+      }
+    ]
+  },
+  {
+    "departmentId": 14,
+    "departmentName": "ĐỆ NHẤT",
+    "roles": [
+      {
+        "roleId": 4,
+        "roleName": "Staff",
+        "roleDes": "Nhân viên",
+        "status": false
+      }
+    ]
+  },
+  {
+    "departmentId": 15,
+    "departmentName": "KẾ TOÁN ĐN",
+    "roles": [
+      {
+        "roleId": 3,
+        "roleName": "Manager",
+        "roleDes": "Trưởng phòng",
+        "status": false
+      },
+      {
+        "roleId": 4,
+        "roleName": "Staff",
+        "roleDes": "Nhân viên",
+        "status": false
+      }
+    ]
+  },
+  {
+    "departmentId": 16,
+    "departmentName": "MARKETING",
+    "roles": [
+      {
+        "roleId": 3,
+        "roleName": "Manager",
+        "roleDes": "Trưởng phòng",
+        "status": false
+      },
+      {
+        "roleId": 4,
+        "roleName": "Staff",
+        "roleDes": "Nhân viên",
+        "status": false
+      }
+    ]
+  },
+  {
+    "departmentId": 17,
+    "departmentName": "BAN GIÁM ĐỐC",
+    "roles": [
+      {
+        "roleId": 1,
+        "roleName": "Admin",
+        "roleDes": "Quản trị viên",
+        "status": true
+      }
+    ]
+  },
+  {
+    "departmentId": 18,
+    "departmentName": "BAN KIỂM SOÁT",
+    "roles": [
+      {
+        "roleId": 1,
+        "roleName": "Admin",
+        "roleDes": "Quản trị viên",
+        "status": false
+      },
+      {
+        "roleId": 4,
+        "roleName": "Staff",
+        "roleDes": "Nhân viên",
+        "status": false
+      }
+    ]
+  },
+  {
+    "departmentId": 19,
+    "departmentName": "BỘ PHẬN QUẢN TRỊ RỦI RO",
+    "roles": [
+      {
+        "roleId": 1,
+        "roleName": "Admin",
+        "roleDes": "Quản trị viên",
+        "status": false
+      },
+      {
+        "roleId": 3,
+        "roleName": "Manager",
+        "roleDes": "Trưởng phòng",
+        "status": false
+      },
+      {
+        "roleId": 5,
+        "roleName": "AreaChief",
+        "roleDes": "Quản trị khu vực",
+        "status": false
+      }
+    ]
+  },
+  {
+    "departmentId": 21,
+    "departmentName": "KHO - GIAO NHẬN (NX)",
+    "roles": [
+      {
+        "roleId": 2,
+        "roleName": "BillManager",
+        "roleDes": "Quản trị đơn",
+        "status": false
+      },
+      {
+        "roleId": 3,
+        "roleName": "Manager",
+        "roleDes": "Trưởng phòng",
+        "status": false
+      },
+      {
+        "roleId": 4,
+        "roleName": "Staff",
+        "roleDes": "Nhân viên",
+        "status": false
+      }
+    ]
+  },
+  {
+    "departmentId": 22,
+    "departmentName": "GIẢI PHÁP",
+    "roles": [
+      {
+        "roleId": 3,
+        "roleName": "Manager",
+        "roleDes": "Trưởng phòng",
+        "status": false
+      },
+      {
+        "roleId": 4,
+        "roleName": "Staff",
+        "roleDes": "Nhân viên",
+        "status": false
+      }
+    ]
+  },
+  {
+    "departmentId": 23,
+    "departmentName": "KỸ THUẬT - ĐỆ NHẤT",
+    "roles": [
+      {
+        "roleId": 3,
+        "roleName": "Manager",
+        "roleDes": "Trưởng phòng",
+        "status": false
+      },
+      {
+        "roleId": 4,
+        "roleName": "Staff",
+        "roleDes": "Nhân viên",
+        "status": false
+      }
+    ]
+  },
+  {
+    "departmentId": 24,
+    "departmentName": "SALES ADMIN ĐỆ NHẤT",
+    "roles": [
+      {
+        "roleId": 3,
+        "roleName": "Manager",
+        "roleDes": "Trưởng phòng",
+        "status": false
+      },
+      {
+        "roleId": 4,
+        "roleName": "Staff",
+        "roleDes": "Nhân viên",
+        "status": false
+      }
+    ]
+  },
+  {
+    "departmentId": 25,
+    "departmentName": "KINH DOANH BARCODE ĐỆ NHẤT",
+    "roles": [
+      {
+        "roleId": 4,
+        "roleName": "Staff",
+        "roleDes": "Nhân viên",
+        "status": false
+      }
+    ]
+  },
+  {
+    "departmentId": 26,
+    "departmentName": "GIẢI PHÁP - ĐỆ NHẤT",
+    "roles": [
+      {
+        "roleId": 3,
+        "roleName": "Manager",
+        "roleDes": "Trưởng phòng",
+        "status": false
+      },
+      {
+        "roleId": 4,
+        "roleName": "Staff",
+        "roleDes": "Nhân viên",
+        "status": false
+      }
+    ]
+  },
+  {
+    "departmentId": 27,
+    "departmentName": "BỘ PHẬN CHĂM SÓC KHÁCH HÀNG",
+    "roles": [
+      {
+        "roleId": 3,
+        "roleName": "Manager",
+        "roleDes": "Trưởng phòng",
+        "status": false
+      }
+    ]
+  },
+  {
+    "departmentId": 28,
+    "departmentName": "VP CAMBODIA",
+    "roles": [
+      {
+        "roleId": 3,
+        "roleName": "Manager",
+        "roleDes": "Trưởng phòng",
+        "status": false
+      },
+      {
+        "roleId": 4,
+        "roleName": "Staff",
+        "roleDes": "Nhân viên",
+        "status": false
+      }
+    ]
+  },
+  {
+    "departmentId": 30,
+    "departmentName": "BỘ PHẬN CHĂM SÓC KHÁCH HÀNG-ĐỆ NHẤT",
+    "roles": [
+      {
+        "roleId": 3,
+        "roleName": "Manager",
+        "roleDes": "Trưởng phòng",
+        "status": false
+      }
+    ]
+  },
+  {
+    "departmentId": 31,
+    "departmentName": "KINH DOANH",
+    "roles": [
+      {
+        "roleId": 2,
+        "roleName": "BillManager",
+        "roleDes": "Quản trị đơn",
+        "status": false
+      },
+      {
+        "roleId": 3,
+        "roleName": "Manager",
+        "roleDes": "Trưởng phòng",
+        "status": false
+      },
+      {
+        "roleId": 4,
+        "roleName": "Staff",
+        "roleDes": "Nhân viên",
+        "status": false
+      },
+      {
+        "roleId": 9,
+        "roleName": "DeputyManager",
+        "roleDes": "Phó phòng",
+        "status": false
+      },
+      {
+        "roleId": 10,
+        "roleName": "Leader",
+        "roleDes": "Trưởng nhóm",
+        "status": false
+      }
+    ]
+  },
+  {
+    "departmentId": 32,
+    "departmentName": "LẬP TRÌNH",
+    "roles": [
+      {
+        "roleId": 4,
+        "roleName": "Staff",
+        "roleDes": "Nhân viên",
+        "status": true
+      },
+      {
+        "roleId": 10,
+        "roleName": "Leader",
+        "roleDes": "Trưởng nhóm",
+        "status": false
+      }
+    ]
+  }
+]
