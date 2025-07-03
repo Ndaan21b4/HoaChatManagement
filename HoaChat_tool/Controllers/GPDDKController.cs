@@ -46,11 +46,7 @@ namespace HoaChat_tool.Controllers
                 {
                     string[] parts = cas.Split('-');
 
-                    if (parts.Length != 3)
-                    {
-                        errorResults.Add($"{cas}: Sai định dạng. Đúng định dạng là xxxxxx-yy-z");
-                        continue;
-                    }
+
 
                     if (!int.TryParse(parts[0], out _) || !int.TryParse(parts[1], out _) || !int.TryParse(parts[2], out int checkDigit))
                     {
@@ -265,11 +261,11 @@ namespace HoaChat_tool.Controllers
                 {
                     return Json(new { success = false, message = "Các trường CAS, Tên, Công thức và HS không được để trống." }, JsonRequestBehavior.AllowGet);
                 }
-                string casCheck = CheckCas(CAS);
-                if (casCheck != "OK")
-                {
-                    return Json(new { success = false, message = casCheck }, JsonRequestBehavior.AllowGet);
-                }
+                //string casCheck = CheckCas(CAS);
+                //if (casCheck != "OK")
+                //{
+                //    return Json(new { success = false, message = casCheck }, JsonRequestBehavior.AllowGet);
+                //}
                 item.CAS = form["CAS"];
                 item.NameVn = form["NameVn"];
                 item.NameUs = form["NameUs"];

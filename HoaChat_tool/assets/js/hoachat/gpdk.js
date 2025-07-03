@@ -126,31 +126,32 @@ $(document).on('submit', '#dynamicForm', function (e) {
         return;
     }
 
-    if (!isEdit) {
-        // Nếu đang ở chế độ thêm => kiểm tra CAS
-        $.ajax({
-            url: '/GPDDK/GetGPDDKCas',
-            type: 'POST',
-            data: { Cas: casValue },
-            success: function (res) {
-                if (res?.data) {
-                    $('#dynamicModal').modal('hide');
-                    setTimeout(() => {
-                        $('#modalContainer').html(buildModal('edit', res.data));
-                        $('#dynamicModal').modal('show');
-                        toastr.info("CAS đã tồn tại. Chuyển sang chỉnh sửa.");
-                    }, 300);
+    $.ajax({
+        url: '/gpddk/GetgpddkCas',
+        type: 'POST',
+        data: { Cas: casValue },
+        success: function (res) {
+            if (res?.data) {
+                // CAS đã tồn tại → luôn chuyển sang chế độ chỉnh sửa
+                $('#dynamicModal').modal('hide');
+                setTimeout(() => {
+                    $('#modalContainer').html(buildModal('edit', res.data));
+                    $('#dynamicModal').modal('show');
+                    toastr.info("CAS đã tồn tại. Chuyển sang chỉnh sửa.");
+                }, 300);
+            } else {
+                // CAS chưa tồn tại
+                if (isEdit) {
+                    updateAvlCer(formDataArray);
                 } else {
-                    createGPDDK(formDataArray);
+                    createAvlCer(formDataArray);
                 }
-            },
-            error: function () {
-                toastr.error("Không thể kiểm tra CAS");
             }
-        });
-    } else {
-        updateGPDDK(formDataArray);
-    }
+        },
+        error: function () {
+            toastr.error("Không thể kiểm tra CAS.");
+        }
+    });
 });
 
     function createGPDDK(formDataArray) {

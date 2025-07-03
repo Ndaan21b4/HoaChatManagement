@@ -129,31 +129,33 @@ $(document).on('submit', '#dynamicForm', function (e) {
         return;
     }
 
-    if (!isEdit) {
-        // Nếu đang ở chế độ thêm => kiểm tra CAS
-        $.ajax({
-            url: '/AvlCer/GetAvlCerCas',
-            type: 'POST',
-            data: { Cas: casValue },
-            success: function (res) {
-                if (res?.data) {
-                    $('#dynamicModal').modal('hide');
-                    setTimeout(() => {
-                        $('#modalContainer').html(buildModal('edit', res.data));
-                        $('#dynamicModal').modal('show');
-                        toastr.info("CAS đã tồn tại. Chuyển sang chỉnh sửa.");
-                    }, 300);
+    $.ajax({
+        url: '/AvlCer/GetAvlCerCas',
+        type: 'POST',
+        data: { Cas: casValue },
+        success: function (res) {
+            if (res?.data) {
+                // CAS đã tồn tại → luôn chuyển sang chế độ chỉnh sửa
+                $('#dynamicModal').modal('hide');
+                setTimeout(() => {
+                    $('#modalContainer').html(buildModal('edit', res.data));
+                    $('#dynamicModal').modal('show');
+                    toastr.info("CAS đã tồn tại. Chuyển sang chỉnh sửa.");
+                }, 300);
+            } else {
+                // CAS chưa tồn tại
+                if (isEdit) {
+                    updateAvlCer(formDataArray);
                 } else {
                     createAvlCer(formDataArray);
                 }
-            },
-            error: function () {
-                toastr.error("Không thể kiểm tra CAS");
             }
-        });
-    } else {
-        updateAvlCer(formDataArray);
-    }
+        },
+        error: function () {
+            toastr.error("Không thể kiểm tra CAS.");
+        }
+    });
+
 });
 
     function createAvlCer(formDataArray) {
@@ -282,13 +284,8 @@ $(document).on('click', '.delete-btn', function () {
                     Swal.close(); // Đóng loading
 
                     if (res.success) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Xóa thành công',
-                            text: res.message || 'Dữ liệu đã được xóa.',
-                            timer: 2000,
-                            showConfirmButton: false
-                        });
+                        toastr.success('Xóa dữ liệu thành công');
+
                         datatable.reload();
                     } else {
                         Swal.fire({

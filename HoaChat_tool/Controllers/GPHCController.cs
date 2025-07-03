@@ -47,11 +47,7 @@ namespace HoaChat_tool.Controllers
                 {
                     string[] parts = cas.Split('-');
 
-                    if (parts.Length != 3)
-                    {
-                        errorResults.Add($"{cas}: Sai định dạng. Đúng định dạng là xxxxxx-yy-z");
-                        continue;
-                    }
+
 
                     if (!int.TryParse(parts[0], out _) || !int.TryParse(parts[1], out _) || !int.TryParse(parts[2], out int checkDigit))
                     {
@@ -184,7 +180,7 @@ namespace HoaChat_tool.Controllers
                 //    return Json(new { success = false, message = casCheck }, JsonRequestBehavior.AllowGet);
                 //}
                 // Kiểm tra trùng mã CAS (so sánh chính xác)
-                var DuplicateCas = db.GPDDKs.FirstOrDefault(p => p.CAS.Trim() == CAS.Trim());
+                var DuplicateCas = db.GPHCs.FirstOrDefault(p => p.CAS.Trim() == CAS.Trim());
                 if (DuplicateCas != null)
                 {
                     return Json(new { success = false, message = "Mã CAS đã tồn tại trong hệ thống." }, JsonRequestBehavior.AllowGet);

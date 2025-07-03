@@ -107,6 +107,7 @@ function generateInput(label, name, type, required, value = '', placeholder = ''
     </div>`;
 }
 
+
 $(document).on('submit', '#dynamicForm', function (e) {
     e.preventDefault();
 
@@ -125,31 +126,33 @@ $(document).on('submit', '#dynamicForm', function (e) {
         return;
     }
 
-    if (!isEdit) {
-        // Nếu đang ở chế độ thêm => kiểm tra CAS
-        $.ajax({
-            url: '/GPHC/GetGPHCCas',
-            type: 'POST',
-            data: { Cas: casValue },
-            success: function (res) {
-                if (res?.data) {
-                    $('#dynamicModal').modal('hide');
-                    setTimeout(() => {
-                        $('#modalContainer').html(buildModal('edit', res.data));
-                        $('#dynamicModal').modal('show');
-                        toastr.info("CAS đã tồn tại. Chuyển sang chỉnh sửa.");
-                    }, 300);
+
+    $.ajax({
+        url: '/gphc/GetgphcCas',
+        type: 'POST',
+        data: { Cas: casValue },
+        success: function (res) {
+            if (res?.data) {
+                // CAS đã tồn tại → luôn chuyển sang chế độ chỉnh sửa
+                $('#dynamicModal').modal('hide');
+                setTimeout(() => {
+                    $('#modalContainer').html(buildModal('edit', res.data));
+                    $('#dynamicModal').modal('show');
+                    toastr.info("CAS đã tồn tại. Chuyển sang chỉnh sửa.");
+                }, 300);
+            } else {
+                // CAS chưa tồn tại
+                if (isEdit) {
+                    updateAvlCer(formDataArray);
                 } else {
-                    createGPHC(formDataArray);
+                    createAvlCer(formDataArray);
                 }
-            },
-            error: function () {
-                toastr.error("Không thể kiểm tra CAS");
             }
-        });
-    } else {
-        updateGPHC(formDataArray);
-    }
+        },
+        error: function () {
+            toastr.error("Không thể kiểm tra CAS.");
+        }
+    });
 });
 
 function createGPHC(formDataArray) {
@@ -217,7 +220,7 @@ function loadTable() {
             { field: 'NameUs', title: 'Tên tiếng Anh', textAlign: 'center' },
             {
                 field: 'HSCode',
-                title: 'Mã số HS',
+                title: 'Mã số hải quan (mã HS) (1)',
                 textAlign: 'center',
                 autoHide: false,
                 template: function (row) {
@@ -238,7 +241,7 @@ function loadTable() {
                 }
             },
             { field: 'CT', title: 'Công thức hóa học', textAlign: 'start', autoHide: false },
-            { field: 'LimitOfYear', title: 'kg/năm', textAlign: 'center', autoHide: false, width: 60 },
+            { field: 'LimitOfYear', title: 'Đã có GP (kg/ năm)', textAlign: 'center', autoHide: false, width: 60 },
             { field: 'Note', title: 'Ghi chú', textAlign: 'center' },
             {
                 field: 'Actions',
@@ -301,13 +304,8 @@ $(document).on('click', '.delete-btn', function () {
                     Swal.close(); // Đóng loading
 
                     if (res.success) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Xóa thành công',
-                            text: res.message || 'Dữ liệu đã được xóa.',
-                            timer: 2000,
-                            showConfirmButton: false
-                        });
+                        toastr.success('Xóa dữ liệu thành công');
+
                         datatable.reload();
                     } else {
                         Swal.fire({
@@ -329,6 +327,7 @@ $(document).on('click', '.delete-btn', function () {
         }
     });
 });
+
 
 
 function toggleCasErrors() {
@@ -359,18 +358,14 @@ function setupExcelImport() {
         formData.append("file", file);
 
         $.ajax({
-            url: '/gphc/ImportExcellgphc',
+            url: '/GPHC/ImportExcellGPHC',
             type: 'POST',
             data: formData,
             contentType: false,
             processData: false,
-            beforeSend: () => {
-                toastr.info("Đang xử lý ...");
-            },
+            beforeSend: () => toastr.info("Đang xử lý..."),
             success: (res) => {
                 if (res.success) {
-                    $('#fileExcelHidden').val('');
-
                     toastr.success(res.message || 'Thêm dữ liệu thành công!');
                     showImportResult(res);
                     datatable.reload();
@@ -378,70 +373,69 @@ function setupExcelImport() {
                     toastr.error("Lỗi: " + (res.message || 'Không rõ lỗi'));
                 }
                 $('#fileExcelHidden').val(''); // ✅ reset input file đúng cách
-            },
-            error: (xhr, status, error) => {
-                $('#fileExcelHidden').val('');
 
-                toastr.error("Có lỗi xảy ra trong quá trình upload file.");
-                console.error("AJAX Error:", status, error);
-            }
+            },
+            error: () => toastr.error("Có lỗi xảy ra trong quá trình upload file.")
         });
     });
 }
-
-// ✅ Đặt bên ngoài để có thể tái sử dụng
 function showImportResult(result) {
     const casErrorCount = result.casErrors?.length || 0;
 
     Swal.fire({
         title: '<i class="fas fa-chart-pie" style="font-size: 20px; color:black;"></i> Kết quả thêm dữ liệu',
         html: `
-            <div class="container-fluid">
-                <div class="row">
-                    <div class="col-md-6 text-center">
-                        <div id="ChartResult" style="width: 100%; height: 230px;"></div>
-                    </div>
-                    <div class="col-md-6">
-                        <div style="font-size: 15px; line-height: 1.8;">
-                            <p><i class="fa-solid fa-circle-check text-success"></i> <strong>Thêm thành công:</strong> ${result.added} dòng</p>
-                            <p><i class="fa-solid fa-clone text-warning"></i> <strong>CAS trùng:</strong> ${result.duplicates} dòng</p>
-                            <p><i class="fa-solid fa-triangle-exclamation text-danger"></i> <strong>CAS lỗi:</strong> ${casErrorCount} dòng</p>
-                            ${casErrorCount > 0 ? `
-                                <p>
-                                    <a href="#" onclick="toggleCasErrors(); return false;" class="text-primary fw-medium">
-                                        <i id="toggleIcon" class="fa-solid fa-angle-down"></i> Xem chi tiết lỗi
-                                    </a>
-                                </p>` : ''}
-                        </div>
-                    </div>
-                </div>
-
-                ${casErrorCount > 0 ? `
-                <div class="row mt-3" id="casErrorList" style="display:none;">
-                    <div class="col-12">
-                        <table class="table table-bordered table-sm table-hover">
-                            <thead class="table-light">
-                                <tr>
-                                    <th>#</th>
-                                    <th>Dòng</th>
-                                    <th>CAS</th>
-                                    <th>Lỗi</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${result.casErrors.map((e, i) => `
-                                    <tr>
-                                        <td>${i + 1}</td>
-                                        <td>${e.Row}</td>
-                                        <td>${e.CAS}</td>
-                                        <td class="text-danger">${e.Error}</td>
-                                    </tr>`).join('')}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>` : ''}
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Chart bên trái -->
+            <div class="col-md-6 text-center">
+                <div id="ChartResult" style="width: 100%; height: 230px;"></div>
             </div>
-        `,
+
+            <!-- Kết quả bên phải -->
+            <div class="col-md-6">
+                <div style="font-size: 15px; line-height: 1.8;">
+                    <p><i class="fa-solid fa-circle-check text-success"></i> <strong>Thêm thành công:</strong> ${result.added} dòng</p>
+                    <p><i class="fa-solid fa-clone text-warning"></i> <strong>CAS trùng:</strong> ${result.duplicates} dòng</p>
+                    <p><i class="fa-solid fa-triangle-exclamation text-danger"></i> <strong>CAS lỗi:</strong> ${casErrorCount} dòng</p>
+                    ${casErrorCount > 0 ? `
+                        <p>
+                            <a href="#" onclick="toggleCasErrors(); return false;" class="text-primary fw-medium">
+                                <i id="toggleIcon" class="fa-solid fa-angle-down"></i> Xem chi tiết lỗi
+                            </a>
+                        </p>` : ''}
+                </div>
+            </div>
+        </div>
+
+        <!-- Danh sách lỗi CAS -->
+        ${casErrorCount > 0 ? `
+        <div class="row mt-3" id="casErrorList" style="display:none;">
+            <div class="col-12">
+                <table class="table table-bordered table-sm table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Dòng</th>
+                            <th>CAS</th>
+                            <th>Lỗi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${result.casErrors.map((e, i) =>
+            `<tr>
+                                <td>${i + 1}</td>
+                                <td>${e.Row}</td>
+                                <td>${e.CAS}</td>
+                                <td class="text-danger">${e.Error}</td>
+                            </tr>`
+        ).join('')}
+                    </tbody>
+                </table>
+            </div>
+        </div>` : ''}
+    </div>
+`,
         width: 820,
         confirmButtonText: 'Đóng',
         didOpen: () => {
