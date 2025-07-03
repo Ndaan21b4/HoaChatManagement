@@ -30,79 +30,79 @@ namespace HoaChat_tool.Controllers
         }
 
 
-        private string CheckCas(string casString)
-        {
-            try
-            {
-                if (string.IsNullOrWhiteSpace(casString))
-                    return "Mã CAS không được để trống.";
+        //private string CheckCas(string casString)
+        //{
+        //    try
+        //    {
+        //        if (string.IsNullOrWhiteSpace(casString))
+        //            return "Mã CAS không được để trống.";
 
-                var casList = casString.Split(';')
-                                       .Select(c => c.Trim())
-                                       .Where(c => !string.IsNullOrWhiteSpace(c))
-                                       .ToList();
+        //        var casList = casString.Split(';')
+        //                               .Select(c => c.Trim())
+        //                               .Where(c => !string.IsNullOrWhiteSpace(c))
+        //                               .ToList();
 
-                var errorResults = new List<string>();
+        //        var errorResults = new List<string>();
 
-                foreach (var cas in casList)
-                {
-                    string[] parts = cas.Split('-');
+        //        foreach (var cas in casList)
+        //        {
+        //            string[] parts = cas.Split('-');
 
-                    if (parts.Length != 3)
-                    {
-                        errorResults.Add($"{cas}: Sai định dạng. Đúng định dạng là xxxxxx-yy-z");
-                        continue;
-                    }
+        //            if (parts.Length != 3)
+        //            {
+        //                errorResults.Add($"{cas}: Sai định dạng. Đúng định dạng là xxxxxx-yy-z");
+        //                continue;
+        //            }
 
-                    if (!int.TryParse(parts[0], out _) || !int.TryParse(parts[1], out _) || !int.TryParse(parts[2], out int checkDigit))
-                    {
-                        errorResults.Add($"{cas}: Các phần phải là số.");
-                        continue;
-                    }
+        //            if (!int.TryParse(parts[0], out _) || !int.TryParse(parts[1], out _) || !int.TryParse(parts[2], out int checkDigit))
+        //            {
+        //                errorResults.Add($"{cas}: Các phần phải là số.");
+        //                continue;
+        //            }
 
-                    // Kiểm tra độ dài các phần
-                    if (parts[0].Length < 1 || parts[0].Length > 7 || parts[1].Length != 2 || parts[2].Length != 1)
-                    {
-                        errorResults.Add($"{cas}: Độ dài các phần không hợp lệ. Định dạng đúng: x(1-7)-yy(2)-z(1).");
-                        continue;
-                    }
+        //            // Kiểm tra độ dài các phần
+        //            if (parts[0].Length < 1 || parts[0].Length > 7 || parts[1].Length != 2 || parts[2].Length != 1)
+        //            {
+        //                errorResults.Add($"{cas}: Độ dài các phần không hợp lệ. Định dạng đúng: x(1-7)-yy(2)-z(1).");
+        //                continue;
+        //            }
 
-                    string numberPart = parts[0] + parts[1];
+        //            string numberPart = parts[0] + parts[1];
 
-                    // Tính checksum
-                    int calculatedCheckDigit = 0;
-                    for (int i = 0; i < numberPart.Length; i++)
-                    {
-                        char ch = numberPart[numberPart.Length - 1 - i];
-                        if (!char.IsDigit(ch))
-                        {
-                            errorResults.Add($"{cas}: Có ký tự không phải số.");
-                            calculatedCheckDigit = -1;
-                            break;
-                        }
+        //            // Tính checksum
+        //            int calculatedCheckDigit = 0;
+        //            for (int i = 0; i < numberPart.Length; i++)
+        //            {
+        //                char ch = numberPart[numberPart.Length - 1 - i];
+        //                if (!char.IsDigit(ch))
+        //                {
+        //                    errorResults.Add($"{cas}: Có ký tự không phải số.");
+        //                    calculatedCheckDigit = -1;
+        //                    break;
+        //                }
 
-                        int digit = ch - '0';
-                        calculatedCheckDigit += digit * (i + 1);
-                    }
+        //                int digit = ch - '0';
+        //                calculatedCheckDigit += digit * (i + 1);
+        //            }
 
-                    if (calculatedCheckDigit == -1)
-                        continue;
+        //            if (calculatedCheckDigit == -1)
+        //                continue;
 
-                    calculatedCheckDigit %= 10;
+        //            calculatedCheckDigit %= 10;
 
-                    if (calculatedCheckDigit != checkDigit)
-                    {
-                        errorResults.Add($"{cas}: Sai số kiểm tra (dự kiến: {calculatedCheckDigit}).");
-                    }
-                }
+        //            if (calculatedCheckDigit != checkDigit)
+        //            {
+        //                errorResults.Add($"{cas}: Sai số kiểm tra (dự kiến: {calculatedCheckDigit}).");
+        //            }
+        //        }
 
-                return errorResults.Any() ? string.Join(" | ", errorResults) : "OK";
-            }
-            catch (Exception ex)
-            {
-                return "Đã xảy ra lỗi khi kiểm tra mã CAS: " + ex.Message;
-            }
-        }
+        //        return errorResults.Any() ? string.Join(" | ", errorResults) : "OK";
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        return "Đã xảy ra lỗi khi kiểm tra mã CAS: " + ex.Message;
+        //    }
+        //}
 
 
         [HttpPost]
@@ -176,11 +176,11 @@ namespace HoaChat_tool.Controllers
                 }
 
                 //kiemtra CAS hợp lệ
-                string casCheck = CheckCas(CAS);
-                if (casCheck != "OK")
-                {
-                    return Json(new { success = false, message = casCheck }, JsonRequestBehavior.AllowGet);
-                }
+                //string casCheck = CheckCas(CAS);
+                //if (casCheck != "OK")
+                //{
+                //    return Json(new { success = false, message = casCheck }, JsonRequestBehavior.AllowGet);
+                //}
                 // Kiểm tra trùng mã CAS (so sánh chính xác)
                 var DuplicateCas = db.GPDDKs.FirstOrDefault(p => p.CAS.Trim() == CAS.Trim());
                 if (DuplicateCas != null)
@@ -231,7 +231,7 @@ namespace HoaChat_tool.Controllers
                 return Json(new { success = false, message = "Mã CAS không được để trống." }, JsonRequestBehavior.AllowGet);
             }
 
-            var item = db.AVAILABLECERs.FirstOrDefault(x => x.CAS.Contains(Cas.Trim()));
+            var item = db.AVAILABLECERs.FirstOrDefault(x => x.CAS==(Cas.Trim()));
             if (item == null)
             {
                 return Json(new { success = false, message = $"Không tìm thấy dữ liệu với mã CAS: {Cas}" }, JsonRequestBehavior.AllowGet);
@@ -259,11 +259,11 @@ namespace HoaChat_tool.Controllers
                 {
                     return Json(new { success = false, message = "Các trường CAS, Tên, Công thức và HS không được để trống." }, JsonRequestBehavior.AllowGet);
                 }
-                string casCheck = CheckCas(CAS);
-                if (casCheck != "OK")
-                {
-                    return Json(new { success = false, message = casCheck }, JsonRequestBehavior.AllowGet);
-                }
+                //string casCheck = CheckCas(CAS);
+                //if (casCheck != "OK")
+                //{
+                //    return Json(new { success = false, message = casCheck }, JsonRequestBehavior.AllowGet);
+                //}
                 item.CAS = form["CAS"];
                 item.Name = form["Name"];
                 item.CT = form["CT"];
@@ -283,6 +283,7 @@ namespace HoaChat_tool.Controllers
         [HttpPost]
         public JsonResult SoftDeleteAvlCer(int id)
         {
+            
             try
             {
                 var hoachat = db.AVAILABLECERs.FirstOrDefault(h => h.STT == id);
@@ -415,8 +416,9 @@ namespace HoaChat_tool.Controllers
                         // ✅ Kiểm tra trường bắt buộc
                         var missingFields = new List<string>();
                         if (string.IsNullOrWhiteSpace(model.CAS)) missingFields.Add("Mã CAS");
-                        if (string.IsNullOrWhiteSpace(model.Name)) missingFields.Add("Tên tiếng Việt");
-                        if (string.IsNullOrWhiteSpace(model.CT)) missingFields.Add("Công thức hóa học");
+                        //if (string.IsNullOrWhiteSpace(model.Name)) missingFields.Add("Tên tiếng Việt");
+                      //  if (string.IsNullOrWhiteSpace(model.CT)) missingFields.Add("Công thức hóa học");
+                        if (string.IsNullOrWhiteSpace(model.Note)) missingFields.Add("Trạng thái");
 
                         if (missingFields.Count > 0)
                         {
@@ -431,18 +433,18 @@ namespace HoaChat_tool.Controllers
                         }
 
                         // Kiểm tra mã CAS hợp lệ
-                        string casResult = CheckCas(model.CAS.Trim());
-                        if (casResult != "OK")
-                        {
-                            invalidCasList.Add(new
-                            {
-                                Row = row,
-                                CAS = model.CAS,
-                                Name = model.Name,
-                                Error = casResult
-                            });
-                            continue; // 
-                        }
+                        //string casResult = CheckCas(model.CAS.Trim());
+                        //if (casResult != "OK")
+                        //{
+                        //    invalidCasList.Add(new
+                        //    {
+                        //        Row = row,
+                        //        CAS = model.CAS,
+                        //        Name = model.Name,
+                        //        Error = casResult
+                        //    });
+                        //    continue; // 
+                        //}
 
                         // ❗ Check CAS trùng
                         string casCheck = model.CAS.Trim();

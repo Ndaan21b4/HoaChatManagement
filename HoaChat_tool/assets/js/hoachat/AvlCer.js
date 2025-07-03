@@ -10,6 +10,9 @@
     '26': {name: 'Quặng, xỉ và tro', color: '#e0e7ff', border: '#aab6ff' }
         };
 
+    
+    
+
     function getHSGroupInfo(hsCode) {
             if (!hsCode) return {name: 'Không xác định', color: '#eee', border: '#ccc' };
     const groupKey = hsCode.substring(0, 2);
@@ -56,23 +59,29 @@
                         <button type="button" class="close" data-dismiss="modal">&times;</button>
                     </div>
                     <div class="modal-body row">
-                        ${generateInput('Mã CAS', 'CAS', 'text', true, data.CAS, 'Nhập mã CAS', '<i class="fas fa-vial text-primary"></i>')}
+                        ${generateInput('Mã CAS', 'CAS', 'number-symbol', true, data.CAS, 'Nhập mã CAS', '<i class="fas fa-vial text-primary"></i>')}
                         ${generateInput('Tên hóa chất', 'Name', 'text', true, data.Name, 'Nhập tên hóa chất', '<i class="fas fa-language text-success"></i>')}
                         ${generateInput('Công thức hóa học', 'CT', 'text', true, data.CT, 'VD: H2O, C6H6', '<i class="fas fa-flask text-warning"></i>')}
                         ${generateInput('Giới hạn (kg/năm)', 'LimitOfYear', 'number', false, data.LimitOfYear, 'VD: 100', '<i class="fas fa-weight text-secondary"></i>')}
-                        <div class="form-group col-md-12">
-                            <label>📝 Ghi chú</label>
-                            <textarea class="form-control glass-input" name="Note" rows="2" placeholder="Nhập ghi chú nếu có...">${data.Note || ''}</textarea>
+                        <div class="form-group col-md-6">
+                            <label for="Note">📄 Loại giấy phép</label>
+                            <select class="form-control glass-input" name="Note" id="Note" required>
+                                <option value="">-- Chọn loại giấy phép --</option>
+                                <option value="GP Hạn chế" ${data.Note === 'GP Hạn chế' ? 'selected' : ''}>GP Hạn chế</option>
+                                <option value="GP đủ ĐK" ${data.Note === 'GP đủ ĐK' ? 'selected' : ''}>GP đủ ĐK</option>
+                            </select>
                         </div>
                         <input type="hidden" name="STT" value="${data.STT || ''}" />
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="button" class=" btn-danger me-2" data-dismiss="modal" style="border-radius:10px;  padding-right: 20px;">
                             <i class="fas fa-times mr-2"></i> Hủy
                         </button>
                         <button type="submit" class="btn btn-success">
                             <i class="fas fa-save mr-2"></i> ${submitButton}
                         </button>
+                    </div>
                     </div>
                 </form>
             </div>
@@ -82,13 +91,21 @@
 function generateInput(label, name, type, required, value = '', placeholder = '', icon = '') {
     const safeValue = (type === 'number' && isNaN(value)) ? '' : value ?? '';
 
+    // Tùy chọn xử lý input hạn chế chữ cái
+    let inputRestrictions = '';
+    if (type === 'number-symbol') {
+        inputRestrictions = `oninput="this.value = this.value.replace(/[a-zA-Z]/g, '')"`;
+        type = 'text'; // vẫn dùng text để không bị chặn dấu -
+    }
+
     return `
     <div class="form-group col-md-6">
         <label for="${name}">${label}</label>
         <div class="input-group">
             ${icon ? `<div class="input-group-prepend"><span class="input-group-text">${icon}</span></div>` : ''}
             <input type="${type}" id="${name}" name="${name}" class="form-control glass-input ${required ? 'is-required' : ''}"
-                ${required ? 'required' : ''} value="${safeValue}" placeholder="${placeholder}">
+                ${required ? 'required' : ''} ${inputRestrictions}
+                value="${safeValue}" placeholder="${placeholder}">
         </div>
         <div class="invalid-feedback">Vui lòng nhập ${label.replace(/<[^>]*>/g, '')}.</div>
     </div>`;
@@ -246,13 +263,7 @@ $(document).on('click', '.delete-btn', function () {
         confirmButtonColor: '#d33',
         cancelButtonColor: '#3085d6',
         confirmButtonText: 'Xóa',
-        cancelButtonText: 'Hủy',
-            didOpen: () => {
-        const container = document.querySelector('.swal2-container');
-        if (container && container.parentElement !== document.body) {
-            document.body.appendChild(container);
-        }
-    }
+        cancelButtonText: 'Hủy'
     }).then((result) => {
         if (result.isConfirmed) {
             $.ajax({
@@ -316,120 +327,122 @@ $(document).on('click', '.delete-btn', function () {
             }
         }
 
-    function setupExcelImport() {
-        $('#btnAddExcell').click(() => $('#fileExcelHidden').click());
+function setupExcelImport() {
+    $('#btnAddExcell').click(() => $('#fileExcelHidden').click());
 
     $('#fileExcelHidden').on('change', function () {
-                const file = this.files[0];
-    if (!file) {
-        toastr.warning("Chưa chọn file Excel.");
-    return;
-                }
-
-    const formData = new FormData();
-    formData.append("file", file);
-
-    $.ajax({
-        url: '/AvlCer/ImportExcellavlcer',
-    type: 'POST',
-    data: formData,
-    contentType: false,
-    processData: false,
-                    beforeSend: () => toastr.info("Đang xử lý ..."),
-                    success: (res) => {
-                        if (res.success) {
-        toastr.success(res.message || 'Thêm dữ liệu thành công!');
-    showImportResult(res);
-    datatable.reload();
-                        } else {
-        toastr.error("Lỗi: " + (res.message || 'Không rõ lỗi'));
-                        }
-                    },
-                    error: () => toastr.error("Có lỗi xảy ra trong quá trình upload file.")
-                });
-            });
+        const file = this.files[0];
+        if (!file) {
+            toastr.warning("Chưa chọn file Excel.");
+            return;
         }
+
+        const formData = new FormData();
+        formData.append("file", file);
+
+        $.ajax({
+            url: '/AvlCer/ImportExcellavlcer',
+            type: 'POST',
+            data: formData,
+            contentType: false,
+            processData: false,
+            beforeSend: () => {
+                toastr.info("Đang xử lý ...");
+            },
+            success: (res) => {
+                if (res.success) {
+                    toastr.success(res.message || 'Thêm dữ liệu thành công!');
+                    showImportResult(res);
+                    datatable.reload();
+                } else {
+                    toastr.error("Lỗi: " + (res.message || 'Không rõ lỗi'));
+                }
+                $('#fileExcelHidden').val(''); // ✅ reset input file đúng cách
+            },
+            error: (xhr, status, error) => {
+                $('#fileExcelHidden').val(''); // ✅ reset input file đúng cách
+
+                toastr.error("Có lỗi xảy ra trong quá trình upload file.");
+                console.error("AJAX Error:", status, error);
+            }
+        });
+    });
+}
+
+// ✅ Đặt bên ngoài để có thể tái sử dụng
 function showImportResult(result) {
     const casErrorCount = result.casErrors?.length || 0;
 
     Swal.fire({
         title: '<i class="fas fa-chart-pie" style="font-size: 20px; color:black;"></i> Kết quả thêm dữ liệu',
-        customClass: {
-            popup: 'import-result-popup'
-        },
         html: `
-        <div class="row" style="display: flex; flex-wrap: wrap; width: 100%; margin: 0 -10px;">
-            <!-- Biểu đồ bên trái -->
-            <div class="col-left" style="flex: 0 0 40%; padding: 10px; text-align: center;">
-                <canvas id="resultChart" style="width: 100%; height: 220px;"></canvas>
-            </div>
-
-            <!-- Kết quả bên phải -->
-            <div class="col-right" style="flex: 0 0 60%; padding: 10px;">
-                <div style="font-size: 15px; line-height: 1.8;">
-                    <p><i class="fa-solid fa-circle-check" style="color:green;"></i> <strong>Thêm thành công:</strong> ${result.added} dòng</p>
-                    <p><i class="fa-solid fa-clone" style="color:#ffc107;"></i> <strong>CAS trùng:</strong> ${result.duplicates} dòng</p>
-                    <p><i class="fa-solid fa-triangle-exclamation" style="color:red;"></i> <strong>CAS lỗi:</strong> ${casErrorCount} dòng</p>
-                    ${casErrorCount > 0 ? `
-                        <p>
-                            <a href="#" onclick="toggleCasErrors(); return false;" style="color:#007bff; font-weight: 500;">
-                                <i id="toggleIcon" class="fa-solid fa-angle-down"></i> Xem chi tiết lỗi
-                            </a>
-                        </p>` : ''}
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-6 text-center">
+                        <div id="ChartResult" style="width: 100%; height: 230px;"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <div style="font-size: 15px; line-height: 1.8;">
+                            <p><i class="fa-solid fa-circle-check text-success"></i> <strong>Thêm thành công:</strong> ${result.added} dòng</p>
+                            <p><i class="fa-solid fa-clone text-warning"></i> <strong>CAS trùng:</strong> ${result.duplicates} dòng</p>
+                            <p><i class="fa-solid fa-triangle-exclamation text-danger"></i> <strong>CAS lỗi:</strong> ${casErrorCount} dòng</p>
+                            ${casErrorCount > 0 ? `
+                                <p>
+                                    <a href="#" onclick="toggleCasErrors(); return false;" class="text-primary fw-medium">
+                                        <i id="toggleIcon" class="fa-solid fa-angle-down"></i> Xem chi tiết lỗi
+                                    </a>
+                                </p>` : ''}
+                        </div>
+                    </div>
                 </div>
-            </div>
 
-            <!-- Bảng lỗi CAS -->
-            <div id="casErrorList" style="display: none; width: 100%; padding: 10px;">
-                <table style="width:100%; border-collapse: collapse; font-size: 14px; margin-top: 10px;">
-                    <thead>
-                        <tr style="background:#f8f9fa;">
-                            <th style="border:1px solid #dee2e6; padding:6px;">#</th>
-                            <th style="border:1px solid #dee2e6; padding:6px;">Dòng</th>
-                            <th style="border:1px solid #dee2e6; padding:6px;">CAS</th>
-                            <th style="border:1px solid #dee2e6; padding:6px;">Lỗi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        ${result.casErrors.map((e, i) => `
-                            <tr>
-                                <td style="border:1px solid #dee2e6; padding:6px;">${i + 1}</td>
-                                <td style="border:1px solid #dee2e6; padding:6px;">${e.Row}</td>
-                                <td style="border:1px solid #dee2e6; padding:6px;">${e.CAS}</td>
-                                <td style="border:1px solid #dee2e6; padding:6px; color:red;">${e.Error}</td>
-                            </tr>`).join('')}
-                    </tbody>
-                </table>
+                ${casErrorCount > 0 ? `
+                <div class="row mt-3" id="casErrorList" style="display:none;">
+                    <div class="col-12">
+                        <table class="table table-bordered table-sm table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Dòng</th>
+                                    <th>CAS</th>
+                                    <th>Lỗi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${result.casErrors.map((e, i) => `
+                                    <tr>
+                                        <td>${i + 1}</td>
+                                        <td>${e.Row}</td>
+                                        <td>${e.CAS}</td>
+                                        <td class="text-danger">${e.Error}</td>
+                                    </tr>`).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>` : ''}
             </div>
-        </div>
         `,
-        width: 840,
+        width: 820,
         confirmButtonText: 'Đóng',
         didOpen: () => {
-            setTimeout(() => {
-                const canvas = document.getElementById('resultChart');
-                if (!canvas) return;
-                const ctx = canvas.getContext('2d');
-                if (!ctx) return;
-                new Chart(ctx, {
-                    type: 'doughnut',
-                    data: {
-                        labels: ['Thành công', 'CAS trùng', 'CAS lỗi'],
-                        datasets: [{
-                            data: [result.added, result.duplicates, casErrorCount],
-                            backgroundColor: ['#a8e6a3', '#ffe066', '#ff6b6b']
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        plugins: {
-                            legend: {
-                                position: 'bottom'
-                            }
-                        }
-                    }
-                });
-            }, 100);
+            const options = {
+                chart: {
+                    type: 'donut',
+                    height: 230
+                },
+                labels: ['Thành công', 'CAS trùng', 'CAS lỗi'],
+                series: [result.added, result.duplicates, casErrorCount],
+                colors: ['#28a745', '#ffc107', '#dc3545'],
+                dataLabels: {
+                    enabled: true
+                },
+                legend: {
+                    position: 'bottom'
+                }
+            };
+
+            const chart = new ApexCharts(document.querySelector("#ChartResult"), options);
+            chart.render();
         }
     });
 }

@@ -8,7 +8,7 @@
 <div class="card card-custom" id="cardMain">
     <div class="card-header flex-wrap border-0 pt-6 pb-0">
         <div class="card-title">
-            <h2 class="card-label">Danh mục công ty đã có giấy phép</h2>
+            <h2 class="card-label">Danh mục công ty có giấy phép</h2>
         </div>
     </div>
 
@@ -51,37 +51,21 @@
         <!-- Modal + Datatable -->
         <div id="modalContainer"></div>
         <div id="datatableItem" class="datatable datatable-bordered w-100"></div>
+        <div id="KTApexChartsDemo"></div>
     </div>
 
     <input type="file" id="fileExcelHidden" class="d-none" accept=".xlsx,.xls" />
 </div>
 
 <style>
-    .was-validated .form-control:invalid {
-        border-color: #dc3545;
-        box-shadow: 0 0 0 0.2rem rgba(220,53,69,.25);
-    }
 
-    .swal2-popup.import-result-popup {
-        height: 720px !important;
-        overflow: auto;
-    }
 
-    .badge-cas {
-        display: inline-block;
-        color: #333;
-        padding: 4px 8px;
-        border-radius: 12px;
-        font-size: 13px;
-        margin: 2px 2px;
-        white-space: nowrap;
-    }
 </style>
 
 
 @section scripts {
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="~/assets/js/hoachat/avlcer.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="~/assets/js/hoachat/AvlCer.js"></script>
 
 }
 

@@ -178,11 +178,11 @@ namespace HoaChat_tool.Controllers
                     return Json(new { success = false, message = "Các trường CAS, Tên, Công thức và HS không được để trống." }, JsonRequestBehavior.AllowGet);
                 }
 
-                string casCheck = CheckCas(CAS);
-                if (casCheck != "OK")
-                {
-                    return Json(new { success = false, message = casCheck }, JsonRequestBehavior.AllowGet);
-                }
+                //string casCheck = CheckCas(CAS);
+                //if (casCheck != "OK")
+                //{
+                //    return Json(new { success = false, message = casCheck }, JsonRequestBehavior.AllowGet);
+                //}
                 // Kiểm tra trùng mã CAS (so sánh chính xác)
                 var DuplicateCas = db.GPDDKs.FirstOrDefault(p => p.CAS.Trim() == CAS.Trim());
                 if (DuplicateCas != null)
@@ -217,7 +217,7 @@ namespace HoaChat_tool.Controllers
                 return Json(new { success = false, message = "ID không hợp lệ." }, JsonRequestBehavior.AllowGet);
             }
 
-            var item = db.GPDDKs.FirstOrDefault(x => x.STT == id);
+            var item = db.GPHCs.FirstOrDefault(x => x.STT == id);
             if (item == null)
             {
                 return Json(new { success = false, message = "Không tìm thấy dữ liệu với ID đã cung cấp." }, JsonRequestBehavior.AllowGet);
@@ -235,7 +235,7 @@ namespace HoaChat_tool.Controllers
                 return Json(new { success = false, message = "Mã CAS không được để trống." }, JsonRequestBehavior.AllowGet);
             }
 
-            var item = db.GPDDKs.FirstOrDefault(x => x.CAS.Contains(Cas.Trim()));
+            var item = db.GPHCs.FirstOrDefault(x => x.CAS.Contains(Cas.Trim()));
             if (item == null)
             {
                 return Json(new { success = false, message = $"Không tìm thấy dữ liệu với mã CAS: {Cas}" }, JsonRequestBehavior.AllowGet);
@@ -262,11 +262,11 @@ namespace HoaChat_tool.Controllers
                     return Json(new { success = false, message = "Các trường CAS, Tên, Công thức và HS không được để trống." }, JsonRequestBehavior.AllowGet);
                 }
 
-                string casCheck = CheckCas(CAS);
-                if (casCheck != "OK")
-                {
-                    return Json(new { success = false, message = casCheck }, JsonRequestBehavior.AllowGet);
-                }
+                //string casCheck = CheckCas(CAS);
+                //if (casCheck != "OK")
+                //{
+                //    return Json(new { success = false, message = casCheck }, JsonRequestBehavior.AllowGet);
+                //}
 
                 item.CAS = form["CAS"];
                 item.NameVn = form["NameVn"];
@@ -422,8 +422,8 @@ namespace HoaChat_tool.Controllers
                         // ✅ Kiểm tra trường bắt buộc
                         var missingFields = new List<string>();
                         if (string.IsNullOrWhiteSpace(model.CAS)) missingFields.Add("Mã CAS");
-                        if (string.IsNullOrWhiteSpace(model.HSCode)) missingFields.Add("Mã HS");
-                        if (string.IsNullOrWhiteSpace(model.CT)) missingFields.Add("Công thức hóa học");
+                        //if (string.IsNullOrWhiteSpace(model.HSCode)) missingFields.Add("Mã HS");
+                        //if (string.IsNullOrWhiteSpace(model.CT)) missingFields.Add("Công thức hóa học");
 
                         if (missingFields.Count > 0)
                         {
@@ -438,18 +438,18 @@ namespace HoaChat_tool.Controllers
                         }
 
                         // Kiểm tra mã CAS hợp lệ
-                        string casResult = CheckCas(model.CAS.Trim());
-                        if (casResult != "OK")
-                        {
-                            invalidCasList.Add(new
-                            {
-                                Row = row,
-                                CAS = model.CAS,
-                                NameVn = model.NameVn,
-                                Error = casResult
-                            });
-                            continue; // 
-                        }
+                        //string casResult = CheckCas(model.CAS.Trim());
+                        //if (casResult != "OK")
+                        //{
+                        //    invalidCasList.Add(new
+                        //    {
+                        //        Row = row,
+                        //        CAS = model.CAS,
+                        //        NameVn = model.NameVn,
+                        //        Error = casResult
+                        //    });
+                        //    continue; // 
+                        //}
 
                         // ❗ Check CAS trùng
                         string casCheck = model.CAS.Trim();
