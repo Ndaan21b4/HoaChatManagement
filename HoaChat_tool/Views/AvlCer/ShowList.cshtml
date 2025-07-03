@@ -1,0 +1,73 @@
+﻿
+@{
+    ViewBag.Title = "ShowList";
+}
+
+<link href="/assets/css/prod_order/prod_order.css" rel="stylesheet">
+
+<div class="card card-custom" id="cardMain">
+    <div class="card-header flex-wrap border-0 pt-6 pb-0">
+        <div class="card-title">
+            <h2 class="card-label">Danh mục công ty có giấy phép</h2>
+        </div>
+    </div>
+
+    <div class="card-body">
+        <!-- Tìm kiếm -->
+        <div class="row mb-5">
+            <div class="col-md-4 mb-2">
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text bg-white border-right-0">
+                            <img src="~/assets/media/hoachat/Search.png" style="width: 20px; height: 20px;" />
+                        </span>
+                    </div>
+                    <input type="text" class="form-control border-left-0" placeholder="Mã CAS..." id="CASSearch">
+                </div>
+            </div>
+            <div class="col-md-4 mb-2">
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text bg-white border-right-0">
+                            <img src="~/assets/media/hoachat/Search.png" style="width: 20px; height: 20px;" />
+                        </span>
+                    </div>
+                    <input type="text" class="form-control border-left-0" placeholder="Tìm kiếm chung..." id="generalSearch">
+                </div>
+            </div>
+            <div class="col-md-4 d-flex justify-content-end align-items-center">
+                <button type="button" id="btnAdd" class="btn btn-success mr-2">
+                    <i class="fas fa-plus-circle mr-1"></i> Thêm
+                </button>
+                <button type="button" id="btnAddExcell" class="btn btn-primary">
+                    <i class="fas fa-file-import mr-1"></i> Thêm EXCEL
+                </button>
+            </div>
+            @*<div style="width:250px; height:250px">
+                    <canvas id="myChart"></canvas>
+                </div>*@
+        </div>
+
+        <!-- Modal + Datatable -->
+        <div id="modalContainer"></div>
+        <div id="datatableItem" class="datatable datatable-bordered w-100"></div>
+        <div id="KTApexChartsDemo"></div>
+    </div>
+
+    <input type="file" id="fileExcelHidden" class="d-none" accept=".xlsx,.xls" />
+</div>
+
+<style>
+
+
+</style>
+
+
+@section scripts {
+   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="~/assets/js/hoachat/AvlCer.js"></script>
+
+}
+
+
+

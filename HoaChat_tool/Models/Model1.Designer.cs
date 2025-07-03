@@ -1,4 +1,8 @@
+<<<<<<<< HEAD:HoaChat_tool/Models/Model1.Designer.cs
 ﻿// T4 code generation is enabled for model 'E:\DM\MyDocs\Solutions\Chemical_Tool\HoaChat_tool\Models\Model1.edmx'. 
+========
+﻿// T4 code generation is enabled for model 'C:\Users\Admin\Downloads\HoaChat_tool\HoaChat_tool\Models\Model.edmx'. 
+>>>>>>>> nda:HoaChat_tool/Models/Model.Designer.cs
 // To enable legacy code generation, change the value of the 'Code Generation Strategy' designer
 // property to 'Legacy ObjectContext'. This property is available in the Properties Window when the model
 // is open in the designer.
